@@ -84,7 +84,7 @@ export const projects: Project[] = [
     tags: ['C#', 'ASP.NET Core', 'SQL Server', 'EF Core'],
     status: 'active',
     stars: 1,
-    links: {},
+    links: { github: 'https://github.com/PedroSousa-dev13/projeto-livraria-online' },
   },
   {
     id: '4',
@@ -97,6 +97,19 @@ export const projects: Project[] = [
     tags: ['Python', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Node.js', 'Docker', 'JWT'],
     status: 'active',
     links: { github: 'https://github.com/PedroSousa-dev13/Moto-Guard-IoT' },
+  },
+  {
+    id: '11',
+    title: 'CodeQuest',
+    description: {
+      pt: 'App desktop em C# (WPF) para aprender a programar sozinho, 100% offline. Catálogo com 2 910 questões de teoria e 301 problemas em Python, Java, C#, C++ e Rust, com juiz local, XP, níveis, streaks, badges e progresso persistido em SQLite. Releases versionadas por tag (SemVer) com CI e instalador automatizados.',
+      en: 'C# (WPF) desktop app to learn programming on your own, 100% offline. Catalog with 2,910 theory questions and 301 problems across Python, Java, C#, C++ and Rust, with a local judge, XP, levels, streaks, badges and progress persisted in SQLite. Tag-versioned releases (SemVer) with automated CI and installer.',
+    },
+    category: { pt: 'Educação / Dev Tools', en: 'Education / Dev Tools' },
+    tags: ['C#', '.NET', 'WPF', 'SQLite', 'Gamificação', 'SemVer', 'CI/CD'],
+    status: 'active',
+    featured: true,
+    links: { github: 'https://github.com/PedroSousa-dev13/projeto-leetcode' },
   },
   {
     id: '10',
@@ -160,6 +173,48 @@ export const projects: Project[] = [
     status: 'active',
     featured: true,
     links: {},
+  },
+  {
+    id: '12',
+    title: 'Natal na Vice',
+    description: {
+      pt: 'Landing page cinematográfica com estética GTA 6 × Natal em Next.js: parallax de scroll e de rato em mais de 6 camadas, skyline vetorial com outdoors de neon, neve em canvas, countdown ao evento, galeria e lista VIP. Publicada em GitHub Pages, com respeito por prefers-reduced-motion.',
+      en: 'Cinematic landing page with a GTA 6 × Christmas aesthetic in Next.js: scroll and mouse parallax across 6+ layers, vector skyline with neon billboards, canvas snow, event countdown, gallery and VIP list. Published on GitHub Pages, respecting prefers-reduced-motion.',
+    },
+    category: { pt: 'Experiência Web', en: 'Web Experience' },
+    tags: ['Next.js', 'React', 'JavaScript', 'Canvas', 'Parallax', 'Framer Motion', 'CSS'],
+    status: 'active',
+    links: {
+      demo: 'https://pedrosousa-dev13.github.io/Landing_Page_Natal/',
+      github: 'https://github.com/PedroSousa-dev13/Landing_Page_Natal',
+    },
+  },
+  {
+    id: '13',
+    title: 'Berserk — Entre o destino e a vontade',
+    description: {
+      pt: 'Landing page de tributo editorial a Berserk em HTML/CSS/JS puro — tema escuro, tipografia serifada e secções sobre a obra, as personagens e os temas. Publicada em GitHub Pages.',
+      en: 'Editorial tribute landing page to Berserk in plain HTML/CSS/JS — dark theme, serif typography and sections about the work, the characters and the themes. Published on GitHub Pages.',
+    },
+    category: { pt: 'Experiência Web', en: 'Web Experience' },
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Design Editorial'],
+    status: 'active',
+    links: {
+      demo: 'https://pedrosousa-dev13.github.io/berserk_landing_page/',
+      github: 'https://github.com/PedroSousa-dev13/berserk_landing_page',
+    },
+  },
+  {
+    id: '14',
+    title: 'Transfer Playlist',
+    description: {
+      pt: 'App desktop em Rust + Tauri que transfere playlists entre YouTube e Spotify nos dois sentidos: assistente por passos, tokens no keyring do sistema, correspondência inteligente de faixas, transferência em lotes e modo dry-run. Projeto marcado como inativo.',
+      en: 'Rust + Tauri desktop app that transfers playlists between YouTube and Spotify in both directions: step-by-step wizard, tokens in the system keyring, smart track matching, batched transfers and a dry-run mode. Project marked as inactive.',
+    },
+    category: { pt: 'Dev Tools', en: 'Dev Tools' },
+    tags: ['Rust', 'Tauri', 'Spotify API', 'YouTube API', 'Keyring'],
+    status: 'archived',
+    links: { github: 'https://github.com/PedroSousa-dev13/inativo-transfer-playlist' },
   },
 ]
 

@@ -41,7 +41,9 @@
     "liveDemo": "Demo",
     "sourceCode": "Código",
     "status": {
-      "active": "Ativo"
+      "active": "Ativo",
+      "wip": "Em desenvolvimento",
+      "archived": "Inativo"
     }
   },
   "certifications": {
