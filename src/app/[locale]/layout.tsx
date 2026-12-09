@@ -35,7 +35,7 @@ export const dynamicParams = false
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://pedrosousa-dev13.github.io/meu_portfolio/'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pedrosousa-dev13.github.io/projeto-meu-portfolio/'
   ),
   title: {
     default: 'Meu Portfolio',

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 
-// Em produção no GitHub Pages o projeto vive em /meu_portfolio.
+// Em produção no GitHub Pages o projeto vive em /projeto-meu-portfolio.
 // LOCAL: não definir NEXT_PUBLIC_BASE_PATH (a app corre em /).
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
