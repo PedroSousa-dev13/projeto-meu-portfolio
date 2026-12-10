@@ -231,7 +231,7 @@ export interface Certification {
 export const certifications: Certification[] = [
   {
     id: '1',
-    name: { pt: 'SQL Intermédio · 4h', en: 'Intermediate SQL · 4h' },
+    name: { pt: 'SQL Intermédio', en: 'Intermediate SQL' },
     issuer: 'DataCamp',
     year: '2026',
     status: 'active',
@@ -240,7 +240,7 @@ export const certifications: Certification[] = [
   },
   {
     id: '2',
-    name: { pt: 'Introdução ao SQL · 2h', en: 'Introduction to SQL · 2h' },
+    name: { pt: 'Introdução ao SQL', en: 'Introduction to SQL' },
     issuer: 'DataCamp',
     year: '2026',
     status: 'active',
