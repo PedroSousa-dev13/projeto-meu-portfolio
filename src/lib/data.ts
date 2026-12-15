@@ -61,17 +61,16 @@ export const projects: Project[] = [
     },
   },
   {
-    id: '1',
-    title: 'LexGuard-AI',
+    id: '15',
+    title: 'CensuraAi',
     description: {
-      pt: 'Extensão de browser que deteta e mascara dados sensíveis (PII, financeiros, jurídicos e saúde) antes de chegarem aos servidores de IA. Processamento 100% local-first: nenhum dado sai do navegador.',
-      en: 'Browser extension that detects and masks sensitive data (PII, financial, legal and health) before it reaches AI servers. 100% local-first processing, no data leaves the browser.',
+      pt: 'Extensão de browser que protege a privacidade quando conversas com serviços de IA: deteta e mascara dados pessoais, financeiros, jurídicos e de saúde com marcadores por categoria antes de o texto sair do browser. Funciona em qualquer site, com painel de estatísticas e revelação dos dados na resposta. Sucessor público do LexGuard-AI (privado). Release v3.0.0.',
+      en: 'Browser extension that protects your privacy when using AI services: detects and masks personal, financial, legal and health data with category-specific placeholders before text leaves the browser. Works on any site, with a stats panel and one-click reveal in AI responses. Public successor to the private LexGuard-AI. Release v3.0.0.',
     },
     category: { pt: 'Privacidade & IA', en: 'Privacy & AI' },
     tags: ['JavaScript', 'Browser Extension', 'Privacy', 'AI', 'Local-first'],
     status: 'active',
-    stars: 1,
-    links: { github: 'https://github.com/PedroSousa-dev13/LexGuard-AI' },
+    links: { github: 'https://github.com/PedroSousa-dev13/CensuraAi' },
   },
   {
     id: '3',
@@ -102,8 +101,8 @@ export const projects: Project[] = [
     id: '11',
     title: 'CodeQuest',
     description: {
-      pt: 'App desktop em C# (WPF) para aprender a programar sozinho, 100% offline. Catálogo com 2 910 questões de teoria e 301 problemas em Python, Java, C#, C++ e Rust, com juiz local, XP, níveis, streaks, badges e progresso persistido em SQLite. Releases versionadas por tag (SemVer) com CI e instalador automatizados.',
-      en: 'C# (WPF) desktop app to learn programming on your own, 100% offline. Catalog with 2,910 theory questions and 301 problems across Python, Java, C#, C++ and Rust, with a local judge, XP, levels, streaks, badges and progress persisted in SQLite. Tag-versioned releases (SemVer) with automated CI and installer.',
+      pt: 'App desktop em C# (WPF) para aprender a programar sozinho, 100% offline. Catálogo com 5 220 questões de teoria e 485 problemas em Python, C#, Java, C++, Rust e PHP, com juiz local, 13 percursos de frameworks (49 exercícios) e 12 lições guiadas. XP, níveis, streaks, badges e progresso persistido em SQLite. Releases SemVer (v1.5.1), CI e instalador automatizados.',
+      en: 'C# (WPF) desktop app to learn programming on your own, 100% offline. Catalog with 5,220 theory questions and 485 problems across Python, C#, Java, C++, Rust and PHP, with a local judge, 13 framework tracks (49 exercises) and 12 guided lessons. XP, levels, streaks, badges and progress persisted in SQLite. SemVer releases (v1.5.1), automated CI and installer.',
     },
     category: { pt: 'Educação / Dev Tools', en: 'Education / Dev Tools' },
     tags: ['C#', '.NET', 'WPF', 'SQLite', 'Gamificação', 'SemVer', 'CI/CD'],
@@ -205,16 +204,58 @@ export const projects: Project[] = [
     },
   },
   {
-    id: '14',
-    title: 'Transfer Playlist',
+    id: '16',
+    title: 'Metal Beasts (my_bands)',
     description: {
-      pt: 'App desktop em Rust + Tauri que transfere playlists entre YouTube e Spotify nos dois sentidos: assistente por passos, tokens no keyring do sistema, correspondência inteligente de faixas, transferência em lotes e modo dry-run. Projeto marcado como inativo.',
-      en: 'Rust + Tauri desktop app that transfers playlists between YouTube and Spotify in both directions: step-by-step wizard, tokens in the system keyring, smart track matching, batched transfers and a dry-run mode. Project marked as inactive.',
+      pt: 'Parede digital dos meus catorze discos favoritos: carrossel de capas reais, página por álbum com a sua história e excerto oficial, linha do tempo de 1984 a 2025 e números da coleção. React + TypeScript + Tailwind, com testes Vitest e deploy em GitHub Pages.',
+      en: 'Digital wall of my fourteen favourite records: a carousel of real cover art, a page per album with its story and an official preview, a timeline from 1984 to 2025 and collection stats. React + TypeScript + Tailwind, with Vitest tests and GitHub Pages deployment.',
     },
-    category: { pt: 'Dev Tools', en: 'Dev Tools' },
-    tags: ['Rust', 'Tauri', 'Spotify API', 'YouTube API', 'Keyring'],
-    status: 'archived',
-    links: { github: 'https://github.com/PedroSousa-dev13/inativo-transfer-playlist' },
+    category: { pt: 'Web Pessoal', en: 'Personal Web' },
+    tags: ['TypeScript', 'React', 'Tailwind CSS', 'Vitest', 'GitHub Pages'],
+    status: 'active',
+    links: {
+      demo: 'https://pedrosousa-dev13.github.io/my_bands/',
+      github: 'https://github.com/PedroSousa-dev13/my_bands',
+    },
+  },
+  {
+    id: '17',
+    title: 'Avaliador de Personalidade',
+    description: {
+      pt: 'App desktop em C# (WPF/MVVM) para aplicação e interpretação de instrumentos de personalidade IPIP: baterias IPIP-50 e IPIP-NEO-120 (Big Five e facetas) em PT/EN, com percentis, alfa de Cronbach, índice de confiança e relatório interpretativo. Sessões retomáveis e testes de domínio.',
+      en: 'C# (WPF/MVVM) desktop app for applying and interpreting IPIP personality instruments: IPIP-50 and IPIP-NEO-120 batteries (Big Five domains and facets) in PT/EN, with percentiles, Cronbach alpha, confidence index and an interpretive report. Resumable sessions and domain tests.',
+    },
+    category: { pt: 'Desktop / .NET', en: 'Desktop / .NET' },
+    tags: ['C#', '.NET', 'WPF', 'MVVM', 'IPIP'],
+    status: 'active',
+    links: { github: 'https://github.com/PedroSousa-dev13/avaliador_personalidade' },
+  },
+  {
+    id: '18',
+    title: 'linked_in_auto',
+    description: {
+      pt: 'App desktop nativa em Rust (egui) para candidaturas Easy Apply no LinkedIn, com browser real controlado por CDP: pesquisas por país/cidade/palavras-chave, CV em PDF anexado via DOM, dry-run, limites diários e exportação CSV/JSON. Release v0.1.1.',
+      en: 'Native Rust (egui) desktop app for LinkedIn Easy Apply applications, using a real browser controlled via CDP: searches by country/city/keywords, PDF CV attached through the DOM, dry-run, daily limits and CSV/JSON export. Release v0.1.1.',
+    },
+    category: { pt: 'Automação Desktop', en: 'Desktop Automation' },
+    tags: ['Rust', 'egui', 'CDP', 'Dry-run', 'CSV/JSON'],
+    status: 'active',
+    links: { github: 'https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto' },
+  },
+  {
+    id: '19',
+    title: 'S&A Soluções Informáticas',
+    description: {
+      pt: 'Site informativo estático para apresentação de serviços de assistência técnica, criação de websites e lojas online, com páginas de serviços, processo, contactos, FAQ e política de privacidade. Publicado em GitHub Pages, sem backend — os pedidos são feitos por email.',
+      en: 'Static informational website for IT support, website creation and online store services, with service, process, contact, FAQ and privacy policy pages. Published on GitHub Pages with no backend — enquiries are handled by email.',
+    },
+    category: { pt: 'Web', en: 'Web' },
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
+    status: 'active',
+    links: {
+      demo: 'https://pedrosousa-dev13.github.io/projeto-sa-solucoes-informaticas/',
+      github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
+    },
   },
 ]
 
@@ -318,7 +359,7 @@ src/persist.rs     → escrita atómica, backups e recuperação JSON
 
 ## Estado Atual
 
-Em desenvolvimento ativo. Funcionalidades core completas, a iterar sobre edge cases e robustez.`,
+Em desenvolvimento ativo. Funcionalidades core completas, a iterar sobre edge cases e robustez. Código publicado em [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto), release v0.1.1.`,
       en: `## The Project
 
 Native desktop application built in **Rust + egui** that automates the LinkedIn "Easy Apply" job application process, using a real browser controlled through the **Chrome DevTools Protocol (CDP)**.
@@ -350,7 +391,7 @@ Native desktop application built in **Rust + egui** that automates the LinkedIn 
 
 ## Current Status
 
-In active development. Core features complete, iterating on edge cases and robustness.`,
+In active development. Core features complete, iterating on edge cases and robustness. Source published at [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto), release v0.1.1.`,
     },
     category: { pt: 'Automação Desktop', en: 'Desktop Automation' },
     date: '2026-11-23',
