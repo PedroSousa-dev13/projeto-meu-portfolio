@@ -36,6 +36,10 @@ Está em português e inglês. Podes mudar de idioma no topo da página.
 
 O código está em https://github.com/PedroSousa-dev13/projeto-meu-portfolio.
 
+## Captura do site
+
+![Página inicial do portfolio](docs/screenshots/home.jpg)
+
 ## Para quem quiser mexer no código
 
 Next.js 14, TypeScript e Tailwind CSS, com next-intl para os dois idiomas. O conteúdo todo vive em `src/lib/data.ts`; os textos de interface em `src/messages/`. O site é exportado como HTML estático e publicado no GitHub Pages através de `.github/workflows/deploy.yml`.
