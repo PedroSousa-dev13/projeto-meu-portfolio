@@ -2,7 +2,7 @@
 
 **Pedro Sousa · Backend Developer · Portugal**
 
-[Ver o portfolio](https://pedrosousa-dev13.github.io/projeto-meu-portfolio/) · [GitHub](https://github.com/PedroSousa-dev13)
+[Ver o portfolio](https://pedrosousa-dev13.gitlab.io/pessoal/projeto-meu-portfolio/) · [GitHub](https://github.com/PedroSousa-dev13)
 
 ---
 
@@ -32,9 +32,9 @@ Está em português e inglês. Podes mudar de idioma no topo da página.
 
 ## Ver o projeto
 
-🌐 **https://pedrosousa-dev13.github.io/projeto-meu-portfolio/**
+🌐 **https://pedrosousa-dev13.gitlab.io/pessoal/projeto-meu-portfolio/**
 
-O código está em https://github.com/PedroSousa-dev13/projeto-meu-portfolio.
+O código está em https://gitlab.com/pedrosousa-dev13/pessoal/projeto-meu-portfolio.
 
 ## Captura do site
 
