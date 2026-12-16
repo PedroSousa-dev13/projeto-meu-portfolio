@@ -56,7 +56,7 @@ export const projects: Project[] = [
     tags: ['React', 'Next.js', 'TypeScript', 'Canvas', 'Parallax', 'CSS', 'Acessibilidade'],
     status: 'active',
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/projeto-entre-o-ser-o-parecer/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/projeto-entre-o-ser-o-parecer/',
       github: 'https://github.com/PedroSousa-dev13/projeto-entre-o-ser-o-parecer',
     },
   },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'JavaScript', 'Canvas', 'Parallax', 'Framer Motion', 'CSS'],
     status: 'active',
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/Landing_Page_Natal/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/landing-page-natal/',
       github: 'https://github.com/PedroSousa-dev13/Landing_Page_Natal',
     },
   },
@@ -199,7 +199,7 @@ export const projects: Project[] = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Design Editorial'],
     status: 'active',
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/berserk_landing_page/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/berserk-landing-page/',
       github: 'https://github.com/PedroSousa-dev13/berserk_landing_page',
     },
   },
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'React', 'Tailwind CSS', 'Vitest', 'GitHub Pages'],
     status: 'active',
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/my_bands/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/',
       github: 'https://github.com/PedroSousa-dev13/my_bands',
     },
   },
@@ -253,7 +253,7 @@ export const projects: Project[] = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
     status: 'active',
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/projeto-sa-solucoes-informaticas/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/',
       github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
     },
   },

@@ -34,7 +34,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /projeto-meu-portfolio
-          NEXT_PUBLIC_SITE_URL: https://pedrosousa-dev13.github.io/projeto-meu-portfolio/
+          NEXT_PUBLIC_SITE_URL: https://pedrosousa-dev13.gitlab.io/pessoal/projeto-meu-portfolio/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
