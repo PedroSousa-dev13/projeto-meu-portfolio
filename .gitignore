@@ -42,3 +42,6 @@ next-env.d.ts
 
 # OS
 Thumbs.db
+# agent workspace (Orca) — PLAN.md and STATE.md are local scratch
+.agent/PLAN.md
+.agent/STATE.md
