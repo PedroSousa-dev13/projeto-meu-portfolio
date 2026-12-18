@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { ChevronDown, Music, Pause, Play, SkipBack, SkipForward, Upload, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { engine } from '@/lib/soundEngine'
@@ -51,6 +52,7 @@ function shuffled<T>(arr: T[]): T[] {
 }
 
 export function SoundDock() {
+  const t = useTranslations('soundDock')
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YTPlayer | null>(null)
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -276,7 +278,7 @@ export function SoundDock() {
       <button
         type="button"
         onClick={() => setCollapsed(false)}
-        aria-label="Abrir player"
+        aria-label={t('openPlayer')}
         className={cn(
           'dither fixed bottom-5 left-5 z-40 inline-flex h-10 items-center gap-2 rounded-full border border-v2-border bg-v2-card px-4 font-mono text-[10px] uppercase tracking-[0.15em] text-content-secondary transition-colors hover:text-content-primary',
           !collapsed && 'hidden'
@@ -296,7 +298,7 @@ export function SoundDock() {
       >
         <div className="flex items-center justify-between px-3 py-2">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted">
-            {fileMode ? 'local file' : 'youtube music'}
+            {fileMode ? t('modeLocal') : t('modeYoutube')}
             <span className="ml-2 tabular-nums text-v2-muted2">
               {String(trackIndex + 1).padStart(2, '0')}/{String(playlist.length).padStart(2, '0')}
             </span>
@@ -306,7 +308,7 @@ export function SoundDock() {
             <button
               type="button"
               onClick={() => setCollapsed(true)}
-              aria-label="Recolher player"
+              aria-label={t('collapse')}
               className="text-v2-muted transition-colors hover:text-content-primary"
             >
               <ChevronDown className="h-3.5 w-3.5" />
@@ -324,7 +326,7 @@ export function SoundDock() {
         {(error || videoError || (!ready && !fileMode)) && (
           <div className="flex items-center justify-between gap-2 border-y border-v2-border px-3 py-1.5">
             <p className="truncate font-mono text-[9px] uppercase tracking-[0.15em] text-v2-muted2">
-              {error ? 'youtube offline' : videoError ? 'faixa indisponível' : 'a carregar…'}
+              {error ? t('errorOffline') : videoError ? t('errorTrack') : t('loading')}
             </p>
             {error && (
               <button
@@ -332,7 +334,7 @@ export function SoundDock() {
                 onClick={retry}
                 className="shrink-0 font-mono text-[9px] uppercase tracking-[0.15em] text-content-secondary underline underline-offset-2"
               >
-                tentar de novo
+                {t('retry')}
               </button>
             )}
           </div>
@@ -343,7 +345,7 @@ export function SoundDock() {
             type="button"
             onClick={() => loadTrackByDelta(-1)}
             disabled={fileMode || !ready}
-            aria-label="Faixa anterior"
+            aria-label={t('previous')}
             className="shrink-0 text-v2-muted transition-colors hover:text-content-primary disabled:opacity-40"
           >
             <SkipBack className="h-3.5 w-3.5" />
@@ -352,7 +354,7 @@ export function SoundDock() {
             type="button"
             onClick={toggle}
             disabled={!ready && !fileMode}
-            aria-label={playing ? 'Pausar' : 'Tocar'}
+            aria-label={playing ? t('pause') : t('play')}
             className="dither flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-v2-border text-content-primary transition-colors hover:border-v2-border-hover disabled:opacity-40"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -361,14 +363,14 @@ export function SoundDock() {
             type="button"
             onClick={() => loadTrackByDelta(1)}
             disabled={fileMode || !ready}
-            aria-label="Próxima faixa"
+            aria-label={t('next')}
             className="shrink-0 text-v2-muted transition-colors hover:text-content-primary disabled:opacity-40"
           >
             <SkipForward className="h-3.5 w-3.5" />
           </button>
           <label
             className="cursor-pointer text-v2-muted transition-colors hover:text-content-primary"
-            title="Carregar áudio local (FFT real)"
+            title={t('loadLocal')}
           >
             <Upload className="h-3.5 w-3.5" />
             <input type="file" accept="audio/*" className="hidden" onChange={onFile} />
@@ -377,7 +379,7 @@ export function SoundDock() {
             <button
               type="button"
               onClick={eject}
-              aria-label="Voltar ao YouTube"
+              aria-label={t('backToYoutube')}
               className="text-v2-muted transition-colors hover:text-content-primary"
             >
               <X className="h-3.5 w-3.5" />
@@ -395,7 +397,7 @@ export function SoundDock() {
             max={100}
             value={volume}
             onChange={(e) => onVolume(Number(e.target.value))}
-            aria-label="Volume"
+            aria-label={t('volume')}
             className="dock-range w-20"
           />
         </div>
