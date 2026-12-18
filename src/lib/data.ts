@@ -55,6 +55,7 @@ export const projects: Project[] = [
     category: { pt: 'Experiência Web', en: 'Web Experience' },
     tags: ['React', 'Next.js', 'TypeScript', 'Canvas', 'Parallax', 'CSS', 'Acessibilidade'],
     status: 'active',
+    stars: 0,
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/projeto-entre-o-ser-o-parecer/',
       github: 'https://github.com/PedroSousa-dev13/projeto-entre-o-ser-o-parecer',
@@ -70,6 +71,7 @@ export const projects: Project[] = [
     category: { pt: 'Privacidade & IA', en: 'Privacy & AI' },
     tags: ['JavaScript', 'Browser Extension', 'Privacy', 'AI', 'Local-first'],
     status: 'active',
+    stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/CensuraAi' },
   },
   {
@@ -95,6 +97,7 @@ export const projects: Project[] = [
     category: { pt: 'IoT', en: 'IoT' },
     tags: ['Python', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Node.js', 'Docker', 'JWT'],
     status: 'active',
+    stars: 1,
     links: { github: 'https://github.com/PedroSousa-dev13/Moto-Guard-IoT' },
   },
   {
@@ -108,6 +111,7 @@ export const projects: Project[] = [
     tags: ['C#', '.NET', 'WPF', 'SQLite', 'Gamificação', 'SemVer', 'CI/CD'],
     status: 'active',
     featured: true,
+    stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/projeto-leetcode' },
   },
   {
@@ -133,6 +137,7 @@ export const projects: Project[] = [
     category: { pt: 'Sistemas Distribuídos', en: 'Distributed Systems' },
     tags: ['C#', '.NET 9', 'Python', 'RabbitMQ', 'TCP/IP', 'Multithreading', 'Docker'],
     status: 'active',
+    stars: 1,
     links: { github: 'https://github.com/PedroSousa-dev13/projeto-sistemas-distribuidos' },
   },
   {
@@ -158,6 +163,7 @@ export const projects: Project[] = [
     category: { pt: 'API', en: 'API' },
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy'],
     status: 'active',
+    stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/projeto-telemetrycore-api' },
   },
   {
@@ -183,6 +189,7 @@ export const projects: Project[] = [
     category: { pt: 'Experiência Web', en: 'Web Experience' },
     tags: ['Next.js', 'React', 'JavaScript', 'Canvas', 'Parallax', 'Framer Motion', 'CSS'],
     status: 'active',
+    stars: 0,
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/landing-page-natal/',
       github: 'https://github.com/PedroSousa-dev13/Landing_Page_Natal',
@@ -198,6 +205,7 @@ export const projects: Project[] = [
     category: { pt: 'Experiência Web', en: 'Web Experience' },
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Design Editorial'],
     status: 'active',
+    stars: 0,
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/berserk-landing-page/',
       github: 'https://github.com/PedroSousa-dev13/berserk_landing_page',
@@ -213,6 +221,7 @@ export const projects: Project[] = [
     category: { pt: 'Web Pessoal', en: 'Personal Web' },
     tags: ['TypeScript', 'React', 'Tailwind CSS', 'Vitest', 'GitHub Pages'],
     status: 'active',
+    stars: 0,
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/',
       github: 'https://github.com/PedroSousa-dev13/my_bands',
@@ -228,6 +237,7 @@ export const projects: Project[] = [
     category: { pt: 'Desktop / .NET', en: 'Desktop / .NET' },
     tags: ['C#', '.NET', 'WPF', 'MVVM', 'IPIP'],
     status: 'active',
+    stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/avaliador_personalidade' },
   },
   {
@@ -240,6 +250,7 @@ export const projects: Project[] = [
     category: { pt: 'Automação Desktop', en: 'Desktop Automation' },
     tags: ['Rust', 'egui', 'CDP', 'Dry-run', 'CSV/JSON'],
     status: 'active',
+    stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto' },
   },
   {
@@ -252,6 +263,7 @@ export const projects: Project[] = [
     category: { pt: 'Web', en: 'Web' },
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
     status: 'active',
+    stars: 0,
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/',
       github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
