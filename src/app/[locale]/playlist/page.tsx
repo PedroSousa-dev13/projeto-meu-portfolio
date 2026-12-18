@@ -42,16 +42,14 @@ export default async function PlaylistPage({
             Playlist
           </h1>
           <p className="mt-3 max-w-prose text-base leading-relaxed text-content-secondary">
-            {locale === 'pt'
-              ? 'As bandas e faixas que tocam no dock de som do site. Death metal, thrash, heavy metal clássico — a banda sonora do desenvolvimento.'
-              : 'The bands and tracks playing in the site\'s sound dock. Death metal, thrash, classic heavy metal — the development soundtrack.'}
+            {t('playlist.subtitle')}
           </p>
         </header>
 
         {/* Faixas */}
         <section>
           <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted2">
-            {locale === 'pt' ? 'Faixas' : 'Tracks'}
+            {t('playlist.tracks')}
             <span className="ml-2 text-v2-muted">{playlist.length}</span>
           </p>
           <ul className="border-b border-v2-border">
@@ -95,7 +93,7 @@ export default async function PlaylistPage({
             className="inline-flex items-center gap-2 rounded-full border border-v2-border px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-content-secondary transition-colors hover:border-v2-border-hover hover:text-content-primary"
           >
             <Music className="h-3.5 w-3.5" />
-            {locale === 'pt' ? 'Ouvir no YouTube Music' : 'Listen on YouTube Music'}
+            {t('playlist.listenYoutubeMusic')}
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

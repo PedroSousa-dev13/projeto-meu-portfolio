@@ -63,6 +63,28 @@
     "subtitle": "The path so far — experience and education.",
     "current": "Currently"
   },
+  "soundDock": {
+    "openPlayer": "Open player",
+    "collapse": "Collapse player",
+    "modeLocal": "local file",
+    "modeYoutube": "youtube music",
+    "errorOffline": "youtube offline",
+    "errorTrack": "track unavailable",
+    "loading": "loading…",
+    "retry": "try again",
+    "previous": "Previous track",
+    "next": "Next track",
+    "play": "Play",
+    "pause": "Pause",
+    "loadLocal": "Load local audio (real FFT)",
+    "backToYoutube": "Back to YouTube",
+    "volume": "Volume"
+  },
+  "playlist": {
+    "subtitle": "The bands and tracks playing in the site's sound dock. Death metal, thrash, classic heavy metal — the development soundtrack.",
+    "tracks": "Tracks",
+    "listenYoutubeMusic": "Listen on YouTube Music"
+  },
   "offers": {
     "viewOffer": "See the offer"
   },

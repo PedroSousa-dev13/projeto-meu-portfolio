@@ -63,6 +63,28 @@
     "subtitle": "O caminho até aqui — experiência profissional e formação académica.",
     "current": "Atualmente"
   },
+  "soundDock": {
+    "openPlayer": "Abrir player",
+    "collapse": "Recolher player",
+    "modeLocal": "ficheiro local",
+    "modeYoutube": "youtube music",
+    "errorOffline": "youtube offline",
+    "errorTrack": "faixa indisponível",
+    "loading": "a carregar…",
+    "retry": "tentar de novo",
+    "previous": "Faixa anterior",
+    "next": "Próxima faixa",
+    "play": "Tocar",
+    "pause": "Pausar",
+    "loadLocal": "Carregar áudio local (FFT real)",
+    "backToYoutube": "Voltar ao YouTube",
+    "volume": "Volume"
+  },
+  "playlist": {
+    "subtitle": "As bandas e faixas que tocam no dock de som do site. Death metal, thrash, heavy metal clássico — a banda sonora do desenvolvimento.",
+    "tracks": "Faixas",
+    "listenYoutubeMusic": "Ouvir no YouTube Music"
+  },
   "offers": {
     "viewOffer": "Ver a oferta"
   },
