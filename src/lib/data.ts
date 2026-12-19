@@ -57,7 +57,7 @@ export const projects: Project[] = [
     status: 'active',
     stars: 0,
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/projeto-entre-o-ser-o-parecer/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/projeto-entre-o-ser-o-parecer/',
       github: 'https://github.com/PedroSousa-dev13/projeto-entre-o-ser-o-parecer',
     },
   },
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     status: 'active',
     stars: 0,
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/Landing_Page_Natal/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/landing-page-natal/',
       github: 'https://github.com/PedroSousa-dev13/Landing_Page_Natal',
     },
   },
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     status: 'active',
     stars: 0,
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/berserk_landing_page/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/berserk-landing-page/',
       github: 'https://github.com/PedroSousa-dev13/berserk_landing_page',
     },
   },
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     status: 'active',
     stars: 0,
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/my_bands/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/',
       github: 'https://github.com/PedroSousa-dev13/my_bands',
     },
   },
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     status: 'active',
     stars: 0,
     links: {
-      demo: 'https://pedrosousa-dev13.github.io/projeto-sa-solucoes-informaticas/',
+      demo: 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/',
       github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
     },
   },
