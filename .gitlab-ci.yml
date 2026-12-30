@@ -1,4 +1,4 @@
-# Runner local Windows (executor shell / Git Bash)
+# Runner local Windows (executor shell)
 stages:
   - build
   - deploy
@@ -28,8 +28,8 @@ pages:
   dependencies:
     - build
   script:
-    - mkdir -p public
-    - cp -r out/. public/
+    - New-Item -ItemType Directory -Force -Path public | Out-Null
+    - Copy-Item -Path out\* -Destination public -Recurse -Force
   artifacts:
     paths:
       - public
