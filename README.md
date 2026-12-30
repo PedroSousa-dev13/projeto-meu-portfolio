@@ -2,7 +2,7 @@
 
 **Pedro Sousa · Backend Developer · Portugal**
 
-[Ver o portfolio](https://pedrosousa-dev13.gitlab.io/pessoal/projeto-meu-portfolio/) · [GitHub](https://gitlab.com/pedrosousa12345679)
+[Ver o portfolio](https://pedrosousa-dev13.gitlab.io/pessoal/projeto-meu-portfolio/) · [GitHub](https://github.com/PedroSousa-dev13) · [GitLab](https://gitlab.com/pedrosousa-dev13)
 
 ---
 
@@ -42,7 +42,7 @@ O código está em https://gitlab.com/pedrosousa-dev13/pessoal/projeto-meu-portf
 
 ## Para quem quiser mexer no código
 
-Next.js 14, TypeScript e Tailwind CSS, com next-intl para os dois idiomas. O conteúdo todo vive em `src/lib/data.ts`; os textos de interface em `src/messages/`. O site é exportado como HTML estático e publicado no GitHub Pages através de `.github/workflows/deploy.yml`.
+Next.js 14, TypeScript e Tailwind CSS, com next-intl para os dois idiomas. O conteúdo todo vive em `src/lib/data.ts`; os textos de interface em `src/messages/`. O site é exportado como HTML estático e publicado no GitLab Pages através de `.gitlab-ci.yml` (com workflow de GitHub Pages em `.github/workflows/deploy.yml`).
 
 ```bash
 npm ci

@@ -304,11 +304,11 @@ export const projects: Project[] = [
     id: '18',
     title: 'linked_in_auto',
     description: {
-      pt: 'App desktop nativa em Rust (egui) para candidaturas Easy Apply no LinkedIn, com browser real controlado por CDP: pesquisas por país/cidade/palavras-chave, CV em PDF anexado via DOM, dry-run, limites diários e exportação CSV/JSON. Release v0.1.1.',
-      en: 'Native Rust (egui) desktop app for LinkedIn Easy Apply applications, using a real browser controlled via CDP: searches by country/city/keywords, PDF CV attached through the DOM, dry-run, daily limits and CSV/JSON export. Release v0.1.1.',
+      pt: 'App desktop para candidaturas Easy Apply no LinkedIn, com browser real controlado por CDP: pesquisas por país/cidade/palavras-chave, CV em PDF anexado via DOM, dry-run, limites diários e exportação CSV/JSON. UI em Tauri 2 + React + Tailwind 4 sobre um núcleo de automação em Rust com 89 testes. Release v0.2.0.',
+      en: 'Desktop app for LinkedIn Easy Apply applications, using a real browser controlled via CDP: searches by country/city/keywords, PDF CV attached through the DOM, dry-run, daily limits and CSV/JSON export. Tauri 2 + React + Tailwind 4 UI over a Rust automation core with 89 tests. Release v0.2.0.',
     },
     category: { pt: 'Automação Desktop', en: 'Desktop Automation' },
-    tags: ['Rust', 'egui', 'CDP', 'Dry-run', 'CSV/JSON'],
+    tags: ['Rust', 'Tauri', 'React', 'CDP', 'Dry-run', 'CSV/JSON'],
     status: 'active',
     stars: 0,
     links: { github: 'https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto' },
@@ -329,6 +329,45 @@ export const projects: Project[] = [
       demo: 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/',
       github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
     },
+  },
+  {
+    id: '20',
+    title: 'PrintSync',
+    description: {
+      pt: 'App de captura de ecrã local-first para Windows em C# / WPF (.NET 10): região, janela e ecrã inteiro, editor não destrutivo com anotações e redação de privacidade (blur, pixelate, blackout), OCR 100% offline com RapidOCR/ONNX (PP-OCRv5) e fallback Windows OCR, biblioteca indexada em SQLite e pesquisa por texto. Inclui CLI headless e ponte MCP com proteção de janelas sensíveis. Release v1.17.0, licença MIT OR Apache-2.0.',
+      en: 'Local-first screenshot app for Windows built in C# / WPF (.NET 10): region, window and full-screen capture, non-destructive editor with annotations and privacy redaction (blur, pixelate, blackout), 100% offline OCR with RapidOCR/ONNX (PP-OCRv5) and Windows OCR fallback, SQLite-indexed library with text search. Includes a headless CLI and an MCP bridge with sensitive-window protection. Release v1.17.0, licensed MIT OR Apache-2.0.',
+    },
+    category: { pt: 'Desktop / Produtividade', en: 'Desktop / Productivity' },
+    tags: ['C#', '.NET 10', 'WPF', 'OCR', 'ONNX', 'SQLite', 'MCP', 'Privacidade'],
+    status: 'active',
+    stars: 1,
+    links: { github: 'https://github.com/PedroSousa-dev13/printsync' },
+  },
+  {
+    id: '21',
+    title: 'PeStal — Guitar Rig',
+    description: {
+      pt: 'Rig de guitarra para Windows em Avalonia + .NET 10 sobre um fork do motor C++ Stompbox: até 4 amplificadores em paralelo, capturas NAM (.nam/.json/.aidax), respostas de impulso com MicSim, 25 pedais nativos, cadeia de sinal visual reordenável, afinador cromático, MIDI e presets/snapshots. Distribuído sob GPL-3.0.',
+      en: 'Windows guitar rig built with Avalonia + .NET 10 on a fork of the C++ Stompbox engine: up to 4 parallel amplifiers, NAM captures (.nam/.json/.aidax), impulse responses with MicSim, 25 native pedals, a reorderable visual signal chain, chromatic tuner, MIDI and presets/snapshots. Distributed under GPL-3.0.',
+    },
+    category: { pt: 'Desktop / Áudio', en: 'Desktop / Audio' },
+    tags: ['C#', 'C++', 'Avalonia', '.NET 10', 'Áudio', 'NAM', 'GPL-3.0'],
+    status: 'active',
+    stars: 1,
+    links: { github: 'https://github.com/PedroSousa-dev13/PeStal' },
+  },
+  {
+    id: '22',
+    title: 'Cleanarator',
+    description: {
+      pt: 'App de limpeza e desinstalação para Windows em Tauri 2 + React/TypeScript com núcleo Rust: 24 destinos pesquisáveis, desinstalação guiada com fotografia/comparação de resíduos, limpeza de caches de sistema e de desenvolvimento, mapa interativo do disco com varrimento MFT em NTFS e agendamento opcional. Reciclagem por predefinição, modo Simular e blocklist validada no Rust. Beta v0.2.0-beta.8.',
+      en: 'Windows cleanup and uninstaller app built with Tauri 2 + React/TypeScript and a Rust core: 24 searchable destinations, guided uninstall with residue snapshot comparison, system and developer cache cleanup, interactive disk map with NTFS MFT scanning and optional scheduling. Recycle Bin by default, Simulate mode and a Rust-enforced blocklist. Beta v0.2.0-beta.8.',
+    },
+    category: { pt: 'Desktop / Utilitários', en: 'Desktop / Utilities' },
+    tags: ['Rust', 'Tauri', 'React', 'TypeScript', 'Windows', 'Limpeza'],
+    status: 'wip',
+    stars: 0,
+    links: { github: 'https://github.com/PedroSousa-dev13/Cleanarator' },
   },
 ]
 
@@ -378,226 +417,270 @@ export interface DevLog {
 
 export const devLogs: DevLog[] = [
   {
+    id: '3',
+    title: {
+      pt: 'Direção Sinal — o portfolio como sinal vivo',
+      en: 'Sinal Direction — a portfolio as a live signal',
+    },
+    excerpt: {
+      pt: 'A nova home troca os cartões por um sinal vivo: o nome reage ao rato e ao player, os destaques viram capítulos e o índice filtra-se pela stack real dos projetos.',
+      en: 'The new home swaps cards for a live signal: the name reacts to the mouse and the player, featured projects become full-screen chapters, and the index filters by the real stack of the projects.',
+    },
+    body: {
+      pt: `## A Ideia
+
+O portfolio deixou de ser uma grelha de cartões. Passou a funcionar como **sinal vivo**: o nome ocupa o ecrã inteiro e cada letra é uma barra de amplitude que reage ao rato, ao clique, ao scroll e à batida do player; o que passa a linha de pico fica vermelho.
+
+## O que mudou
+
+- **Agora** — o que está em desenvolvimento, logo a seguir à abertura (dev logs e projetos com \`status: 'wip'\`).
+- **Destaques** — cada projeto com \`featured: true\` ganha um capítulo de ecrã inteiro, com números da própria descrição e um desenho do sistema (\`field\`, \`rings\` ou \`flow\`).
+- **Índice e espectro** — filtro por tecnologia; a stack é calculada a partir das tags dos projetos, sem lista manual.
+- **Fecho** — trajetória, certificações, dev logs, ofertas, contacto e bandas num registo compacto.
+- **Shell** — cabeçalho mínimo com menu de ecrã inteiro, player compacto no cabeçalho, PT/EN e tema claro/escuro.
+
+## Decisões técnicas
+
+- Um único loop \`requestAnimationFrame\` em \`src/lib/signal.ts\` (\`onFrame\` / \`useVisibleFrame\`); nenhum componente abre outro loop.
+- Tudo o que se move tem um estado estático completo sob \`prefers-reduced-motion\`.
+- A numeração das secções sai da ordem de \`sections\` em \`data.ts\`, nunca escrita à mão.
+- Metadados e datas em \`pt-PT\` (antes \`pt-BR\`), título \`Pedro Sousa, Backend Developer\`.
+- As outras rotas passaram para o novo shell e para os mesmos tokens visuais.
+
+## Verificação
+
+\`npm run typecheck\`, \`npm run lint\` e \`npm run build\` verdes — 23 páginas estáticas, sem runtime de servidor. Nas 9 rotas em PT e EN, a 1440 px e 390 px: HTTP 200, um \`h1\` por página e sem erros de JavaScript. axe (WCAG A/AA + boas práticas): 0 problemas na home, projetos, contacto, playlist e dev logs.`,
+      en: `## The Idea
+
+The portfolio stopped being a grid of cards. It now behaves like a **live signal**: the name fills the screen and each letter is an amplitude bar that reacts to the mouse, clicks, scrolling and the beat of the player; anything above the peak line turns red.
+
+## What Changed
+
+- **Now** — what is currently in development, right after the opening (dev logs and projects with \`status: 'wip'\`).
+- **Highlights** — every project with \`featured: true\` gets a full-screen chapter, with numbers taken from its own description and a drawing of its system (\`field\`, \`rings\` or \`flow\`).
+- **Index & spectrum** — filter by technology; the stack is computed from project tags, with no manual list.
+- **Closing** — journey, certifications, dev logs, offers, contact and bands in a compact ledger.
+- **Shell** — minimal header with full-screen menu, compact player in the header, PT/EN and light/dark theme.
+
+## Technical Decisions
+
+- A single \`requestAnimationFrame\` loop in \`src/lib/signal.ts\` (\`onFrame\` / \`useVisibleFrame\`); no component starts another loop.
+- Everything animated has a complete still state under \`prefers-reduced-motion\`.
+- Section numbering comes from the order of \`sections\` in \`data.ts\`, never typed by hand.
+- Metadata and dates in \`pt-PT\` (previously \`pt-BR\`), title \`Pedro Sousa, Backend Developer\`.
+- All other routes moved to the new shell and the same visual tokens.
+
+## Verification
+
+\`npm run typecheck\`, \`npm run lint\` and \`npm run build\` green — 23 static pages, no server runtime. Across 9 routes in PT and EN, at 1440 px and 390 px: HTTP 200, one \`h1\` per page and no JavaScript errors. axe (WCAG A/AA + best practices): 0 issues on the home, projects, contact, playlist and dev logs.`,
+    },
+    category: { pt: 'Design & Frontend', en: 'Design & Frontend' },
+    date: '2026-12-30',
+    readTime: '6 min',
+    tags: ['Next.js', 'TypeScript', 'Canvas', 'Acessibilidade', 'Static Export'],
+    slug: 'direcao-sinal-portfolio',
+  },
+  {
+    id: '4',
+    title: {
+      pt: 'PrintSync — captura de ecrã local-first com OCR offline',
+      en: 'PrintSync — local-first screenshots with offline OCR',
+    },
+    excerpt: {
+      pt: 'Do zero em C# / WPF (.NET 10): captura, editor de anotações e redação de privacidade, OCR local com RapidOCR/ONNX, biblioteca em SQLite, CLI e ponte MCP. Já na v1.17.0.',
+      en: 'Built from scratch in C# / WPF (.NET 10): capture, annotation and privacy-redaction editor, local OCR with RapidOCR/ONNX, SQLite library, CLI and MCP bridge. Now at v1.17.0.',
+    },
+    body: {
+      pt: `## O Problema
+
+Queria uma ferramenta de captura rápida para Windows que não dependesse de serviços externos e tratasse a privacidade como requisito, não como complemento: anotar, ocultar dados sensíveis e extrair texto sem enviar nada para fora do computador.
+
+## Arquitetura
+
+| Peça | Solução |
+|---|---|
+| Interface | C# / WPF em .NET 10, temas claro/escuro e PT/EN |
+| Editor | Modelo de objetos não destrutivo, 50 passos de undo, blur / pixelate / blackout |
+| OCR | RapidOCR/ONNX com modelos PP-OCRv5 locais, fallback Windows OCR |
+| Biblioteca | SQLite, pesquisa por texto OCR, índice automático em segundo plano |
+| Integração | CLI headless e servidor MCP stdio ligado à instância por Named Pipe |
+
+## Privacidade por desenho
+
+- Todos os PNG exportados têm os chunks ancillares removidos (texto, EXIF, timestamps, perfis de cor).
+- A indexação OCR automática exclui processos sensíveis por defeito (KeePass, 1Password, Bitwarden, Dashlane, LastPass) e pode ser desligada.
+- O bridge MCP bloqueia janelas protegidas e exige opt-in para capturas via IA; o modo \`--mcp\` partilha o estado da app aberta por IPC.
+- Tokens e chaves de upload são encriptados em repouso com DPAPI do utilizador atual.
+
+## Estado
+
+Release \`v1.17.0\` com instalador e build portátil self-contained para \`win-x64\`, licença MIT OR Apache-2.0. Código em [printsync](https://github.com/PedroSousa-dev13/printsync).`,
+      en: `## The Problem
+
+I wanted a fast Windows capture tool that does not depend on external services and treats privacy as a requirement, not an afterthought: annotate, hide sensitive data and extract text without sending anything off the machine.
+
+## Architecture
+
+| Piece | Solution |
+|---|---|
+| UI | C# / WPF on .NET 10, light/dark themes and EN/pt-PT |
+| Editor | Non-destructive object model, 50 undo steps, blur / pixelate / blackout |
+| OCR | RapidOCR/ONNX with bundled local PP-OCRv5 models, Windows OCR fallback |
+| Library | SQLite, OCR text search, automatic background indexing |
+| Integration | Headless CLI and stdio MCP server bridged to the running instance over a Named Pipe |
+
+## Privacy by Design
+
+- Every exported PNG has ancillary chunks stripped (text, EXIF, timestamps, colour profiles).
+- Automatic OCR indexing excludes sensitive processes by default (KeePass, 1Password, Bitwarden, Dashlane, LastPass) and can be turned off.
+- The MCP bridge blocks protected windows and requires opt-in for AI-driven captures; \`--mcp\` shares state with the running desktop instance over IPC.
+- Upload tokens and keys are encrypted at rest with current-user DPAPI.
+
+## Status
+
+Release \`v1.17.0\` with a self-contained installer and portable build for \`win-x64\`, licensed MIT OR Apache-2.0. Source at [printsync](https://github.com/PedroSousa-dev13/printsync).`,
+    },
+    category: { pt: 'Desktop / Produtividade', en: 'Desktop / Productivity' },
+    date: '2026-12-30',
+    readTime: '7 min',
+    tags: ['C#', '.NET 10', 'WPF', 'OCR', 'MCP', 'Privacidade'],
+    slug: 'printsync-captura-ocr-local',
+  },
+  {
+    id: '5',
+    title: {
+      pt: 'PeStal e Cleanarator — dois utilitários Windows',
+      en: 'PeStal and Cleanarator — two Windows utilities',
+    },
+    excerpt: {
+      pt: 'Um rig de guitarra sobre o motor Stompbox em C++ e uma app de limpeza com núcleo Rust: dois projetos desktop muito diferentes com a mesma regra — controlo local e nenhuma decisão escondida do utilizador.',
+      en: 'A guitar rig on the C++ Stompbox engine and a cleanup app with a Rust core: two very different desktop projects sharing one rule — local control and no hidden decisions.',
+    },
+    body: {
+      pt: `## PeStal — guitar rig sem DAW
+
+Aplicação Windows em **Avalonia + .NET 10** que corre um fork do motor C++ [Stompbox](https://github.com/mikeoliphant/Stompbox) em processo. Carregas uma captura NAM e uma IR de cabinet, escolhes o driver de áudio e tocas.
+
+- Até **4 amplificadores em paralelo**, cada um com ganho, captura, IR e nível próprios; um amp sem captura fica silenciado.
+- **25 pedais nativos** com interface própria, cadeia de sinal visual reordenável e slots de pedal antes dos amps, por lane ou na saída.
+- Capturas \`.nam\`, \`.json\`, \`.aidax\` e ZIP, IRs \`.wav\` com MicSim (posição, ângulo, distância, mistura e fase), afinador cromático, MIDI CC e snapshots.
+- O fork do motor acrescenta \`Split\`/\`Branch\`, \`AmpTone\`, \`MicSim\`, \`VstHost\` e remove o limite de 2048 amostras nas IRs. Licença GPL-3.0.
+
+## Cleanarator — limpeza com travões
+
+App **Tauri 2 + React/TypeScript** com núcleo **Rust**, em beta (\`v0.2.0-beta.8\`), para descobrir e remover o que ocupa espaço no Windows sem surpresas.
+
+- 24 destinos pesquisáveis (\`Ctrl+K\`): desinstalador com fotografia antes/depois e comparação de resíduos, limpeza de sistema e de caches de desenvolvimento, mapa de disco e agendamento opcional.
+- Três modos explícitos: **Reciclagem por predefinição**, **Simular** (não altera nada) e **Permanente** (exige confirmação extra).
+- A blocklist e as exclusões do utilizador são validadas no Rust antes de qualquer remoção, inclusive no processo elevado; nada começa selecionado.
+- Análise de disco com cache incremental e leitura \`$MFT\` em volumes NTFS quando há administrador.
+
+## O que liga os dois
+
+Apesar de serem domínios diferentes, ambos foram construídos para correr localmente, com o utilizador a ver exactamente o que acontece: nenhum serviço obrigatório, nenhuma telemetria e decisões de segurança tomadas antes da confirmação, não depois.
+
+Código: [PeStal](https://github.com/PedroSousa-dev13/PeStal) · [Cleanarator](https://github.com/PedroSousa-dev13/Cleanarator).`,
+      en: `## PeStal — a guitar rig without a DAW
+
+A Windows app in **Avalonia + .NET 10** running a fork of the C++ [Stompbox](https://github.com/mikeoliphant/Stompbox) engine in process. Load a NAM capture and a cabinet IR, pick your audio driver and play.
+
+- Up to **4 amplifiers in parallel**, each with its own gain, capture, IR and level; an amp without a loaded capture stays muted.
+- **25 native pedals** with their own interface, a reorderable visual signal chain and pedal slots before the amps, per lane or on the shared output.
+- \`.nam\`, \`.json\`, \`.aidax\` and ZIP captures, \`.wav\` IRs with MicSim (position, angle, distance, mix and phase), chromatic tuner, MIDI CC and snapshots.
+- The engine fork adds \`Split\`/\`Branch\`, \`AmpTone\`, \`MicSim\`, \`VstHost\` and removes the 2048-sample cabinet IR limit. Licensed GPL-3.0.
+
+## Cleanarator — cleanup with brakes
+
+A **Tauri 2 + React/TypeScript** app with a **Rust** core, in beta (\`v0.2.0-beta.8\`), for finding and removing what takes up space on Windows without surprises.
+
+- 24 searchable destinations (\`Ctrl+K\`): uninstaller with before/after snapshots and residue comparison, system and developer cache cleanup, disk map and optional scheduling.
+- Three explicit modes: **Recycle Bin by default**, **Simulate** (changes nothing) and **Permanent** (requires an extra confirmation).
+- The blocklist and user exclusions are validated in Rust before any removal, including in the elevated process; nothing starts selected.
+- Disk analysis with incremental cache and raw \`$MFT\` reading on NTFS volumes when running as administrator.
+
+## What Connects Them
+
+Despite being very different domains, both were built to run locally with the user seeing exactly what happens: no mandatory service, no telemetry, and safety decisions made before confirmation rather than after.
+
+Source: [PeStal](https://github.com/PedroSousa-dev13/PeStal) · [Cleanarator](https://github.com/PedroSousa-dev13/Cleanarator).`,
+    },
+    category: { pt: 'Desktop / Ferramentas', en: 'Desktop / Tools' },
+    date: '2026-12-30',
+    readTime: '6 min',
+    tags: ['Avalonia', 'Tauri', 'Rust', 'C++', 'Windows'],
+    slug: 'pestal-cleanarator-utilitarios-windows',
+  },
+  {
     id: '1',
     title: {
       pt: 'LinkedIn Auto-Apply — Automação de Candidaturas em Rust',
       en: 'LinkedIn Auto-Apply — Application Automation in Rust',
     },
     excerpt: {
-      pt: 'App desktop nativo em Rust + egui para candidaturas Easy Apply no LinkedIn, com navegador real controlado por CDP. Já público no GitHub, em desenvolvimento ativo.',
-      en: 'Native desktop app in Rust + egui for LinkedIn Easy Apply automation, with a real browser controlled via CDP. Public on GitHub, in active development.',
+      pt: 'Núcleo de automação em Rust com browser real controlado por CDP e interface Tauri 2 + React: v0.2.0, 89 testes, CI e instalador NSIS. Em desenvolvimento ativo.',
+      en: 'Rust automation core with a real browser controlled via CDP and a Tauri 2 + React UI: v0.2.0, 89 tests, CI and NSIS installer. In active development.',
     },
     body: {
       pt: `## O Projeto
 
-Aplicação desktop nativa construída em **Rust + egui** que automatiza o processo de candidatura a vagas "Easy Apply" no LinkedIn, utilizando um navegador real controlado através do **Chrome DevTools Protocol (CDP)**.
+Aplicação desktop que automatiza candidaturas "Easy Apply" no LinkedIn através de um navegador real controlado pelo **Chrome DevTools Protocol (CDP)**. A arquitetura separa um núcleo Rust (biblioteca) de uma interface **Tauri 2 + React + Tailwind 4**, que substituiu a antiga interface egui das versões 0.1.x.
 
-## Funcionalidades Implementadas
-
-- **Interface completa** em egui: perfil, pesquisas, respostas e perguntas pendentes
-- **Pesquisas automáticas** geradas a partir de país + cidade/código postal + palavras-chave
-- **CV em PDF** anexado via \`DOM.setFileInputFiles\` (upload real, não simulação)
-- **Preenchimento inteligente** de formulários com respostas guardadas, rádio buttons e checkboxes
-- **Registo CSV v2** com localização, país, motivo e duração de cada vaga
-- **Aba Estatísticas**: totais agregados — enviadas, taxa de sucesso, puladas por motivo
-- **Aba Histórico**: registos agrupados por dia com exportação CSV/JSON
-- **Modo list-only**: regista vagas sem abrir formulários (não consome limite diário)
-- **Perguntas pendentes**: guarda perguntas sem resposta para resolver na UI
-- **Proteções**: limite diário, delays aleatórios, intervalo entre envios, dry_run
-
-## Stack & Arquitetura
-
-| Componente | Tecnologia |
+| Pasta | Conteúdo |
 |---|---|
-| Linguagem | Rust 1.100+ |
-| UI Framework | egui (immediate mode GUI) |
-| Browser Control | Chrome DevTools Protocol (CDP) |
-| File Picker | Win32 API nativa (GetOpenFileNameW) |
-| Persistência | JSON atómico com backups .bak |
-| Build | Cargo + build.rs (ícone/metadata Windows) |
-| Testes | 68 unitários + 10 integração (78 no total) |
+| \`app/desktop-v2/\` | App Tauri 2 + React + Tailwind 4, instalador NSIS |
+| \`app/linkedin-auto-apply/\` | Núcleo Rust: browser/CDP, fila, pesquisa, persistência |
 
-### Módulos
+## Funcionalidades
 
-\`\`\`
-src/main.rs        → arranque, carregamento tolerante de config/profile
-src/ui.rs          → ecrãs, editores, validação, thread da automação
-src/browser.rs     → BrowserSession/CDP, lançamento, eval JS, upload
-src/linkedin.rs    → fluxo Easy Apply, filtro de país, paginação
-src/search.rs      → geração/filtragem de pesquisas, encoding URLs
-src/validation.rs  → validação pré-execução e pesquisa de respostas
-src/logging.rs     → CSV v2, migração, deduplicação e contagens
-src/persist.rs     → escrita atómica, backups e recuperação JSON
-\`\`\`
+- **Pesquisas automáticas** geradas a partir de país + cidade/código postal + palavras-chave, com filtro de país
+- **CV em PDF** anexado via \`DOM.setFileInputFiles\` (upload real, não simulação)
+- **Preenchimento de formulários** com respostas guardadas, rádio buttons e checkboxes
+- **Registo CSV v2** com localização, país, motivo e duração de cada vaga
+- **Estatísticas e histórico** com exportação CSV/JSON
+- **Proteções**: \`dry_run\`, limite diário, delays aleatórios e intervalo entre envios
 
-## Estado Atual
+## Qualidade e CI
 
-Em desenvolvimento ativo. Funcionalidades core completas, a iterar sobre edge cases e robustez. Código publicado em [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto), release v0.1.1.`,
+O núcleo tem **89 testes** (79 unitários + 10 de integração) via \`cargo test\`. A CI corre os testes Rust e compila o instalador da UI v2; as releases em tags \`v\` publicam automaticamente o instalador NSIS no GitHub.
+
+## Estado e aviso
+
+Release \`v0.2.0\` (17/12/2026), em desenvolvimento ativo a iterar sobre edge cases e robustez. Código em [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto).
+
+⚠️ A automação viola os Termos de Uso do LinkedIn e pode levar à restrição ou banimento da conta. Teto sensato: 10–20 candidaturas por dia, mantendo \`dry_run = true\` até validar o fluxo manualmente.`,
       en: `## The Project
 
-Native desktop application built in **Rust + egui** that automates the LinkedIn "Easy Apply" job application process, using a real browser controlled through the **Chrome DevTools Protocol (CDP)**.
+A desktop application that automates LinkedIn "Easy Apply" applications through a real browser controlled by the **Chrome DevTools Protocol (CDP)**. The architecture separates a Rust core (library) from a **Tauri 2 + React + Tailwind 4** UI, which replaced the earlier egui interface in the 0.1.x releases.
 
-## Implemented Features
-
-- **Complete UI** in egui: profile, searches, answers and pending questions
-- **Automatic searches** generated from country + city/postal code + keywords
-- **PDF CV** attached via \`DOM.setFileInputFiles\` (real upload, not simulation)
-- **Smart form filling** with saved answers, radio buttons and checkboxes
-- **CSV v2 logging** with location, country, reason and duration per listing
-- **Statistics tab**: aggregated totals — sent, success rate, skipped by reason
-- **History tab**: records grouped by day with CSV/JSON export
-- **List-only mode**: logs listings without opening forms (doesn't consume daily limit)
-- **Pending questions**: stores unanswered questions to resolve in the UI
-- **Protections**: daily limit, random delays, interval between sends, dry_run
-
-## Stack & Architecture
-
-| Component | Technology |
+| Folder | Contents |
 |---|---|
-| Language | Rust 1.100+ |
-| UI Framework | egui (immediate mode GUI) |
-| Browser Control | Chrome DevTools Protocol (CDP) |
-| File Picker | Native Win32 API (GetOpenFileNameW) |
-| Persistence | Atomic JSON with .bak backups |
-| Build | Cargo + build.rs (Windows icon/metadata) |
-| Tests | 68 unit + 10 integration (78 total) |
+| \`app/desktop-v2/\` | Tauri 2 + React + Tailwind 4 app, NSIS installer |
+| \`app/linkedin-auto-apply/\` | Rust core: browser/CDP, queue, search, persistence |
 
-## Current Status
+## Features
 
-In active development. Core features complete, iterating on edge cases and robustness. Source published at [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto), release v0.1.1.`,
+- **Automatic searches** generated from country + city/postal code + keywords, with country filtering
+- **PDF CV** attached via \`DOM.setFileInputFiles\` (real upload, not simulation)
+- **Form filling** with saved answers, radio buttons and checkboxes
+- **CSV v2 logging** with location, country, reason and duration per listing
+- **Statistics and history** with CSV/JSON export
+- **Guardrails**: \`dry_run\`, daily limit, random delays and interval between submissions
+
+## Quality & CI
+
+The Rust core has **89 tests** (79 unit + 10 integration) via \`cargo test\`. CI runs the Rust tests and builds the v2 UI installer; tagged \`v\` releases publish the NSIS installer to GitHub automatically.
+
+## Status & Warning
+
+Release \`v0.2.0\` (2026-12-17), in active development, iterating on edge cases and robustness. Source at [ferramentas-linked-in-auto](https://github.com/PedroSousa-dev13/ferramentas-linked-in-auto).
+
+⚠️ Automation violates LinkedIn's Terms of Use and can lead to account restriction or ban. Sensible ceiling: 10–20 applications per day, keeping \`dry_run = true\` until you validate the flow manually.`,
     },
     category: { pt: 'Automação Desktop', en: 'Desktop Automation' },
-    date: '2026-11-23',
-    readTime: '6 min',
-    tags: ['Rust', 'egui', 'CDP', 'Automação', 'LinkedIn'],
+    date: '2026-12-17',
+    readTime: '7 min',
+    tags: ['Rust', 'Tauri', 'React', 'CDP', 'Automação', 'LinkedIn'],
     slug: 'linkedin-auto-apply-rust',
-    status: 'wip',
-  },
-  {
-    id: '2',
-    title: {
-      pt: 'Config-Agentes — Ecossistema Portátil de Agentes IA',
-      en: 'Config-Agentes — Portable AI Agent Ecosystem',
-    },
-    excerpt: {
-      pt: 'Configuração portátil de agentes especializados para Zed, OpenCode e GitHub Copilot. Skills, agents MVVM, QA baseada em risco e integração com Blazor/Avalonia/WPF.',
-      en: 'Portable configuration of specialized agents for Zed, OpenCode and GitHub Copilot. Skills, MVVM agents, risk-based QA and Blazor/Avalonia/WPF integration.',
-    },
-    body: {
-      pt: `## O Projeto
-
-Ecossistema de configuração portátil que reúne **agents especializados**, **skills técnicas** e **instruções MVVM** para três plataformas de IA: **Zed**, **OpenCode CLI** e **GitHub Copilot (VS Code)**.
-
-O objetivo é ter um setup replicável e consistente em qualquer repositório novo, com agentes que entendem arquitetura empresarial .NET, padrões MVVM e boas práticas de código.
-
-## Agentes Incluídos
-
-| Agente | Função |
-|---|---|
-| Planner | Planeamento e decomposição de tarefas |
-| Coder | Implementação com QA baseada em risco |
-| QA Tester | Testes e validação completa (risco alto) |
-| Reviewer | Code review arquitetural |
-| UI Architect | Design de interfaces WPF/Avalonia/Blazor |
-| Blazor UI Generator | Geração de componentes Blazor |
-| Commit Reviewer | Validação de mensagens de commit |
-| Scanner de Segredos | Deteção de credenciais/PII no código |
-| Limpador de Código Morto | Identificação e remoção de dead code |
-| Bug Catcher | Análise proativa de bugs potenciais |
-| Analisador MVVM | Validação de conformidade MVVM |
-| Avalonia UI | Especialista em Avalonia 11+ |
-| Power Automate | Integração com Power Platform |
-| REA Analista | Reverse engineering assistido |
-| PHC/Cegid | Integração com ERP PHC |
-
-## Skills Técnicas
-
-- **Blazor** — Componentes, lifecycle, state management
-- **Avalonia** — Controls, MVVM databinding, styling, animações
-- **WPF** — Fundamentals, advanced, architecture, performance, MVVM patterns
-- **API Design** — REST conventions, versioning, error handling
-- **Backend** — .NET patterns, EF Core, Minimal APIs
-- **Concurrency** — async/await, CancellationToken, parallelism
-- **Testing** — xUnit, Moq, WebApplicationFactory, Playwright
-- **Observability** — Serilog, OpenTelemetry, Prometheus/Grafana
-- **Refactoring** — Safe refactoring patterns, code smells
-- **Git Workflow** — Branching, commits, PRs
-- **Infra** — Docker, CI/CD, Kubernetes
-
-## QA Baseada em Risco
-
-O agente \`coder\` classifica cada tarefa automaticamente:
-
-| Risco | Exemplos | Ação |
-|---|---|---|
-| BAIXO | Texto, renames, config, UI cosmética | Build + test → done |
-| ALTO | Nova lógica, API, DB, auth, segurança | Invoca qa-tester para validação completa |
-
-## Skill Ponytail
-
-Todos os agentes têm a skill **ponytail** ativa em modo **full**: a menor alteração que resolve completamente o pedido, reutilizando código e padrões existentes, sem over-engineering.
-
-## Estado Atual
-
-Em uso ativo em múltiplos projetos. A iterar sobre novos agentes e skills conforme as necessidades dos projetos enterprise.`,
-      en: `## The Project
-
-Portable configuration ecosystem gathering **specialized agents**, **technical skills** and **MVVM instructions** for three AI platforms: **Zed**, **OpenCode CLI** and **GitHub Copilot (VS Code)**.
-
-The goal is a replicable, consistent setup across any new repository, with agents that understand enterprise .NET architecture, MVVM patterns and coding best practices.
-
-## Included Agents
-
-| Agent | Purpose |
-|---|---|
-| Planner | Task planning and decomposition |
-| Coder | Implementation with risk-based QA |
-| QA Tester | Full testing and validation (high risk) |
-| Reviewer | Architectural code review |
-| UI Architect | WPF/Avalonia/Blazor interface design |
-| Blazor UI Generator | Blazor component generation |
-| Commit Reviewer | Commit message validation |
-| Secret Scanner | Credential/PII detection in code |
-| Dead Code Cleaner | Identification and removal of dead code |
-| Bug Catcher | Proactive potential bug analysis |
-| MVVM Analyzer | MVVM compliance validation |
-| Avalonia UI | Avalonia 11+ specialist |
-| Power Automate | Power Platform integration |
-| REA Analyst | Assisted reverse engineering |
-| PHC/Cegid | PHC ERP integration |
-
-## Technical Skills
-
-- **Blazor** — Components, lifecycle, state management
-- **Avalonia** — Controls, MVVM databinding, styling, animations
-- **WPF** — Fundamentals, advanced, architecture, performance, MVVM patterns
-- **API Design** — REST conventions, versioning, error handling
-- **Backend** — .NET patterns, EF Core, Minimal APIs
-- **Concurrency** — async/await, CancellationToken, parallelism
-- **Testing** — xUnit, Moq, WebApplicationFactory, Playwright
-- **Observability** — Serilog, OpenTelemetry, Prometheus/Grafana
-- **Refactoring** — Safe refactoring patterns, code smells
-- **Git Workflow** — Branching, commits, PRs
-- **Infra** — Docker, CI/CD, Kubernetes
-
-## Risk-Based QA
-
-The \`coder\` agent automatically classifies each task:
-
-| Risk | Examples | Action |
-|---|---|---|
-| LOW | Text, renames, config, cosmetic UI | Build + test → done |
-| HIGH | New logic, API, DB, auth, security | Invokes qa-tester for full validation |
-
-## Current Status
-
-In active use across multiple projects. Iterating on new agents and skills as enterprise project needs evolve.`,
-    },
-    category: { pt: 'Ferramentas IA', en: 'AI Tooling' },
-    date: '2026-11-23',
-    readTime: '8 min',
-    tags: ['AI Agents', 'OpenCode', 'Copilot', 'MVVM', '.NET', 'Blazor', 'Avalonia', 'WPF'],
-    slug: 'config-agentes-ecossistema-ia',
     status: 'wip',
   },
 ]
