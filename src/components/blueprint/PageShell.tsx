@@ -1,23 +1,14 @@
-import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { SectionTree } from '@/components/layout/SectionTree'
-import { CursorField } from './CursorField'
+import { cn } from '@/lib/utils'
 
-/**
- * Chassi blueprint: header fixo, árvore de seções à esquerda (xl+),
- * coluna central estreita com bordas verticais e footer.
- */
-export function PageShell({ children }: { children: React.ReactNode }) {
+/** Corpo da página: conteúdo e fecho. O cabeçalho, o player e o cursor vivem no layout. */
+export function PageShell({ children, inner = false }: { children: React.ReactNode; inner?: boolean }) {
   return (
-    <div className="min-h-screen">
-      <CursorField />
-      <Header />
-      <SectionTree />
-      <div className="relative z-10 mx-auto max-w-[860px] border-x border-v2-border pt-14">
-        <main>{children}</main>
-        <Footer />
-      </div>
-      <div className="noise" aria-hidden />
-    </div>
+    <>
+      <main id="conteudo" tabIndex={-1} className={cn('outline-none', inner && 'min-h-svh px-gutter pb-28 pt-[var(--header)]')}>
+        {children}
+      </main>
+      <Footer />
+    </>
   )
 }

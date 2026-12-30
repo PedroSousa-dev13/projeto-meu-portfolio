@@ -8,10 +8,10 @@ import { BandLogo } from './BandLogo'
 
 /**
  * Faixa de logos no rodapé: esteira contínua da direita para a esquerda,
- * sem bounce, com exatamente 3 posições visíveis.
+ * sem bounce, com 3 posições visíveis em telemóvel e 6 em desktop.
  *
  * O track tem duas cópias idênticas da lista e desloca-se de uma volta
- * completa (`--carousel-shift`), fechando o loop sem salto.
+ * completa (`--slides`), fechando o loop sem salto.
  * Pausa no hover e pelo botão; com prefers-reduced-motion não há animação.
  */
 export function BandCarousel({
@@ -58,7 +58,7 @@ export function BandCarousel({
       className={cn('logo-carousel logo-carousel--bare', className)}
     >
       <div className="mb-3 flex min-h-8 items-center justify-between gap-4">
-        <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted2">
+        <h3 className="tele text-v2-muted">
           {t('marqueeHeadline')}
         </h3>
 
@@ -68,7 +68,7 @@ export function BandCarousel({
             onClick={toggle}
             aria-label={paused ? t('marqueePlay') : t('marqueePause')}
             aria-pressed={paused}
-            className="dither flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-v2-border text-content-secondary transition-colors hover:border-v2-border-hover hover:text-content-primary motion-reduce:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-content-secondary transition-colors hover:text-peak motion-reduce:hidden"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           </button>
@@ -79,14 +79,14 @@ export function BandCarousel({
         {status}
       </p>
 
-      <div className="logo-carousel__viewport">
+      <div className="logo-carousel__viewport" tabIndex={reduceMotion ? 0 : undefined}>
         <div
           className={cn('logo-carousel__track', paused && 'is-paused')}
           style={
             {
               '--carousel-duration': `${seconds}s`,
-              // Uma cópia completa da lista: n slides × 1/3 do viewport.
-              '--carousel-shift': `${(bands.length / 3) * 100}%`,
+              // Uma cópia completa da lista fecha o ciclo (ver globals.css).
+              '--slides': bands.length,
             } as React.CSSProperties
           }
         >
@@ -99,7 +99,7 @@ export function BandCarousel({
               <BandLogo
                 band={band}
                 className="transition-opacity text-xl md:text-2xl"
-                imgClassName="h-10 w-auto max-w-full object-contain md:h-12"
+                imgClassName="h-10 w-auto max-w-full object-contain md:h-14"
               />
             </div>
           ))}

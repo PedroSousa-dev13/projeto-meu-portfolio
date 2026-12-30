@@ -32,7 +32,7 @@ function SimpleMarkdown({ text }: { text: string }) {
             <thead>
               <tr>
                 {header.map((cell, ci) => (
-                  <th key={ci} className="border border-v2-border bg-v2-card px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.12em] text-v2-muted">
+                  <th key={ci} className="border border-v2-border bg-v2-card px-3 py-2 text-left tele text-v2-muted">
                     {cell.trim()}
                   </th>
                 ))}
@@ -94,7 +94,7 @@ function SimpleMarkdown({ text }: { text: string }) {
     // H2
     if (line.startsWith('## ')) {
       elements.push(
-        <h2 key={`h2-${i}`} className="mt-8 mb-3 font-serif text-xl font-medium tracking-tight text-content-primary">
+        <h2 key={`h2-${i}`} className="mt-8 mb-3 display text-xl text-content-primary">
           {line.replace('## ', '')}
         </h2>
       )
@@ -104,7 +104,7 @@ function SimpleMarkdown({ text }: { text: string }) {
     // H3
     if (line.startsWith('### ')) {
       elements.push(
-        <h3 key={`h3-${i}`} className="mt-6 mb-2 font-serif text-lg font-medium tracking-tight text-content-primary">
+        <h3 key={`h3-${i}`} className="mt-6 mb-2 display text-lg text-content-primary">
           {line.replace('### ', '')}
         </h3>
       )
@@ -113,17 +113,27 @@ function SimpleMarkdown({ text }: { text: string }) {
 
     // List item
     if (line.trim().startsWith('- ')) {
+      const items: string[] = []
+      while (i < lines.length && lines[i].trim().startsWith('- ')) {
+        items.push(lines[i].trim().replace(/^- /, ''))
+        i++
+      }
+      i-- // o ciclo volta a avançar
       elements.push(
-        <li key={`li-${i}`} className="ml-4 list-disc text-sm leading-relaxed text-content-secondary marker:text-v2-muted2">
-          <InlineMarkdown text={line.trim().replace(/^- /, '')} />
-        </li>
+        <ul key={`ul-${i}`} className="ml-4 list-disc space-y-1 text-base leading-relaxed text-content-secondary marker:text-v2-muted2">
+          {items.map((item, n) => (
+            <li key={n}>
+              <InlineMarkdown text={item} />
+            </li>
+          ))}
+        </ul>
       )
       continue
     }
 
     // Paragraph
     elements.push(
-      <p key={`p-${i}`} className="my-2 text-sm leading-relaxed text-content-secondary">
+      <p key={`p-${i}`} className="my-2 text-base leading-relaxed text-content-secondary">
         <InlineMarkdown text={line} />
       </p>
     )
@@ -144,7 +154,7 @@ function InlineMarkdown({ text }: { text: string }) {
           return <strong key={i} className="font-semibold text-content-primary">{part.slice(2, -2)}</strong>
         }
         if (part.startsWith('`') && part.endsWith('`')) {
-          return <code key={i} className="rounded border border-v2-border bg-v2-card px-1.5 py-0.5 font-mono text-xs text-content-primary">{part.slice(1, -1)}</code>
+          return <code key={i} className="bg-v2-card2 px-1.5 py-0.5 font-mono text-xs text-content-primary">{part.slice(1, -1)}</code>
         }
         return <span key={i}>{part}</span>
       })}
@@ -171,12 +181,12 @@ export default async function DevLogDetailPage({
   }).format(new Date(`${log.date}T12:00:00`))
 
   return (
-    <PageShell>
-      <div className="px-6 py-10 sm:px-10">
+    <PageShell inner>
+      <div className="pt-10 md:pt-16">
         {/* Back link */}
         <Link
           href={`/${locale}/dev-logs`}
-          className="mb-8 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-v2-muted transition-colors hover:text-content-primary"
+          className="mb-8 inline-flex items-center gap-1.5 tele text-v2-muted transition-colors hover:text-content-primary"
         >
           <ArrowLeft className="h-3 w-3" />
           {t('title')}
@@ -187,15 +197,15 @@ export default async function DevLogDetailPage({
           {log.status === 'wip' && (
             <Pill tone="warn" className="mb-4">WIP</Pill>
           )}
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-content-primary sm:text-4xl">
+          <h1 className="monument max-w-[14em] text-[clamp(2.6rem,7.4vw,7.6rem)] [overflow-wrap:anywhere]">
             {pick(log.title, locale)}
           </h1>
-          <p className="mt-4 max-w-prose text-base leading-relaxed text-content-secondary">
+          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-content-secondary">
             {pick(log.excerpt, locale)}
           </p>
 
           {/* Meta */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em] text-v2-muted">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 tele text-v2-muted">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3 w-3" />
               {date}
@@ -219,7 +229,7 @@ export default async function DevLogDetailPage({
         </header>
 
         {/* Body */}
-        <article className="max-w-prose">
+        <article className="max-w-[72ch] md:ml-[25%]">
           <SimpleMarkdown text={pick(log.body, locale)} />
         </article>
       </div>

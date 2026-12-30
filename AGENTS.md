@@ -5,9 +5,9 @@
 
 ## Project Overview & Tech Stack
 
-- Personal portfolio of Pedro Sousa (Backend Developer, Portugal): bilingual (pt/en), blueprint/metal aesthetic, shipped as a static site.
+- Personal portfolio of Pedro Sousa (Backend Developer, Portugal): bilingual (pt/en), "Sinal" design (live signal + metal), shipped as a static site.
 - Runtime: Node 20 (CI) · Package manager: npm (lockfile: package-lock.json)
-- Framework: Next.js 14.2 (App Router, `output: 'export'` in production) · React 18.3 · TypeScript 5.4 (strict) · Tailwind CSS 3.4 · next-intl 3.11 · next-themes · lucide-react
+- Framework: Next.js 14.2 (App Router, `output: 'export'` in production) · React 18.3 · TypeScript 5.4 (strict) · Tailwind CSS 3.4 · next-intl 3.11 · next-themes · lucide-react · lenis (smooth scroll)
 - Database: none · Auth: none · No backend: contact form is a demo; sound player uses the YouTube IFrame API (needs external connection).
 - Env: no tracked env files. `NEXT_PUBLIC_BASE_PATH` / `NEXT_PUBLIC_SITE_URL` are read in `next.config.js` and set by CI (Pages subpath). Local dev needs no env.
 
@@ -37,8 +37,8 @@ npm run typecheck
 - Folder map:
   - `src/app/` — App Router. Root `layout.tsx`/`page.tsx` pass through; all real routes live in `src/app/[locale]/` (page, certifications, contact, dev-logs, dev-logs/[slug], journey, playlist, projects), with the localized `<html>` in `src/app/[locale]/layout.tsx` and `globals.css` beside them. `src/app/icon.svg` is the favicon.
   - `src/i18n.ts` — next-intl request config: locales `pt`/`en`, default `pt`, messages loaded from `src/messages/{locale}.json`.
-  - `src/lib/data.ts` — ALL portfolio content (profile, socials, projects, certifications, journey, dev logs, playlist). Text fields are `{ pt, en }` objects (`Loc`), rendered with `pick(loc, locale)`. `utils.ts` — `cn()` (clsx + tailwind-merge) and `stripBasePath()`. `soundEngine.ts` — player engine.
-  - `src/components/` — `blueprint/` design primitives (PageShell, Section, Pill, Reveal, Marquee, Corners, CursorField, LocalClock, PageHeader), `layout/` (Header, Footer, BandCarousel, BandLogo, MetalBadge, MetalMarquee, SectionTree), `sections/` (Hero, Projects, Certifications, Journey, DevLogs, Offers, Contact, StackMarquee), `sound/` (SoundDock, SoundFlame), `providers/` (ThemeProvider via next-themes, barrel `index.tsx`).
+  - `src/lib/data.ts` — ALL portfolio content (profile, socials, projects, certifications, journey, dev logs, playlist). Text fields are `{ pt, en }` objects (`Loc`), rendered with `pick(loc, locale)`. `utils.ts` — `cn()` (clsx + tailwind-merge) and `stripBasePath()`. `soundEngine.ts` — player engine and shared now-playing state. `signal.ts` — the site's single requestAnimationFrame loop (`onFrame`, `useVisibleFrame`). `monument.ts` — glyph widths for viewport-scale words. `stack.ts` — tag counts.
+  - `src/components/` — `blueprint/` page primitives (PageShell, PageHeader, SectionTitle, Pill, Reveal, LocalClock), `layout/` (Header with full-screen menu, Footer, BandCarousel, BandLogo), `sections/` (Hero, Now, Features, ProjectExplorer + Spectrum, Ledger, Journey, Certifications, DevLogs, Offers, Contact), `signal/` (SignalText, SignalCanvas, SignalMark, SmoothScroll, Cursor), `systems/` (one drawing per `SystemSpec` kind: FieldPicture, RingsPicture, FlowPicture), `sound/` (SoundDock, Meter), `providers/`.
   - `public/logos/` — band logos · `docs/screenshots/` — README images.
   - Path alias: `@/*` → `./src/*` (see `tsconfig.json`).
 - Naming: components in PascalCase files with PascalCase exports; lib exports camelCase; user-facing text always `Loc = { pt, en }`.
@@ -66,3 +66,7 @@ New worktree: run `bash scripts/worktree-setup.sh` (copies env files from the ma
 - Production build must stay statically exportable — no server-only features in routes.
 - Content changes: add text to BOTH `src/messages/pt.json` and `src/messages/en.json`, and both `pt`/`en` variants in `src/lib/data.ts`.
 - Pre-existing lint warnings for `<img>` in `BandLogo.tsx` are intentional: images are unoptimized on purpose (static export).
+- Motion: subscribe to `onFrame`/`useVisibleFrame`, never start another rAF loop. Everything animated must have a complete still state under `prefers-reduced-motion`.
+- Red (`peak`) is a state colour: live, or above the peak line. Do not use it as decoration.
+- A project's `highlights` and `system` may only state what its own description says.
+- Section numbers come from the order of `sections` in `data.ts`; never type them by hand.

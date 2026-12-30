@@ -30,6 +30,22 @@ export const socials = [
 
 export type ProjectStatus = 'active' | 'archived' | 'wip'
 
+export interface Highlight {
+  value: Loc
+  label: Loc
+}
+
+/**
+ * Imagem viva de um sistema. Só pode mostrar o que a descrição do projeto diz.
+ * - field: um traço por item de um catálogo (os totais são desenhados à unidade).
+ * - rings: camadas de dentro para fora e os sistemas externos ligados a elas.
+ * - flow: uma origem e as etapas por onde os dados passam, por ordem.
+ */
+export type SystemSpec =
+  | { kind: 'field'; main: { count: number; label: Loc }; peak: { count: number; label: Loc }; scan: Loc }
+  | { kind: 'rings'; layers: string[]; split: [string, string]; left: Loc[]; right: Loc[] }
+  | { kind: 'flow'; source: Loc; stages: { title: Loc; note: Loc }[] }
+
 export interface Project {
   id: string
   title: string
@@ -39,9 +55,14 @@ export interface Project {
   status: ProjectStatus
   license?: string
   stars?: number
+  /** Captura real em /public (ex.: '/projects/x.webp'). Sem imagem, o índice gera uma marca de sinal. */
   image?: string
   links: { demo?: string; github?: string }
   featured?: boolean
+  /** Números que a própria descrição afirma; aparecem no capítulo dos destaques. */
+  highlights?: Highlight[]
+  /** Desenho do sistema no capítulo. Sem este campo, o capítulo usa a marca de sinal gerada. */
+  system?: SystemSpec
 }
 
 export const projects: Project[] = [
@@ -56,6 +77,7 @@ export const projects: Project[] = [
     tags: ['React', 'Next.js', 'TypeScript', 'Canvas', 'Parallax', 'CSS', 'Acessibilidade'],
     status: 'active',
     stars: 0,
+    image: '/projects/entre-o-ser-e-o-parecer.webp',
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/projeto-entre-o-ser-o-parecer/',
       github: 'https://github.com/PedroSousa-dev13/projeto-entre-o-ser-o-parecer',
@@ -72,6 +94,7 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'Browser Extension', 'Privacy', 'AI', 'Local-first'],
     status: 'active',
     stars: 0,
+    image: '/projects/censura-ai.webp',
     links: { github: 'https://github.com/PedroSousa-dev13/CensuraAi' },
   },
   {
@@ -85,6 +108,7 @@ export const projects: Project[] = [
     tags: ['C#', 'ASP.NET Core', 'SQL Server', 'EF Core'],
     status: 'active',
     stars: 1,
+    image: '/projects/livraria.webp',
     links: { github: 'https://github.com/PedroSousa-dev13/projeto-livraria-online' },
   },
   {
@@ -98,6 +122,7 @@ export const projects: Project[] = [
     tags: ['Python', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Node.js', 'Docker', 'JWT'],
     status: 'active',
     stars: 1,
+    image: '/projects/motoguard.webp',
     links: { github: 'https://github.com/PedroSousa-dev13/Moto-Guard-IoT' },
   },
   {
@@ -112,6 +137,20 @@ export const projects: Project[] = [
     status: 'active',
     featured: true,
     stars: 0,
+    highlights: [
+      { value: { pt: '5 220', en: '5,220' }, label: { pt: 'questões de teoria', en: 'theory questions' } },
+      { value: { pt: '485', en: '485' }, label: { pt: 'problemas', en: 'problems' } },
+      { value: { pt: '6', en: '6' }, label: { pt: 'linguagens', en: 'languages' } },
+      { value: { pt: '13', en: '13' }, label: { pt: 'percursos de frameworks', en: 'framework tracks' } },
+      { value: { pt: '12', en: '12' }, label: { pt: 'lições guiadas', en: 'guided lessons' } },
+      { value: { pt: 'v1.5.1', en: 'v1.5.1' }, label: { pt: 'release atual', en: 'current release' } },
+    ],
+    system: {
+      kind: 'field',
+      main: { count: 5220, label: { pt: 'questões de teoria', en: 'theory questions' } },
+      peak: { count: 485, label: { pt: 'problemas', en: 'problems' } },
+      scan: { pt: 'juiz local', en: 'local judge' },
+    },
     links: { github: 'https://github.com/PedroSousa-dev13/projeto-leetcode' },
   },
   {
@@ -125,6 +164,7 @@ export const projects: Project[] = [
     tags: ['Rust', 'egui', 'Tokio', 'SQLite', 'CSV/JSON'],
     status: 'active',
     stars: 0,
+    image: '/projects/api-verifier.webp',
     links: { github: 'https://github.com/PedroSousa-dev13/ferramentas-api-verifier' },
   },
   {
@@ -151,6 +191,13 @@ export const projects: Project[] = [
     tags: ['C#', '.NET 8', 'WPF', 'MVVM', 'Clean Architecture', 'Active Directory', 'LDAP', 'xUnit'],
     status: 'active',
     featured: true,
+    system: {
+      kind: 'rings',
+      layers: ['Domain', 'Application'],
+      split: ['UI', 'Infrastructure.Windows'],
+      left: [{ pt: 'WPF / MVVM', en: 'WPF / MVVM' }, { pt: 'Diagnóstico em tempo real', en: 'Real-time diagnostics' }, { pt: 'Relatórios de conformidade', en: 'Compliance reports' }],
+      right: [{ pt: 'Active Directory (LDAP)', en: 'Active Directory (LDAP)' }, { pt: 'DNS', en: 'DNS' }, { pt: 'Fontes ODBC', en: 'ODBC sources' }, { pt: 'Pipeline PHC', en: 'PHC pipeline' }, { pt: 'Estado em JSONL', en: 'State in JSONL' }],
+    },
     links: {},
   },
   {
@@ -177,6 +224,16 @@ export const projects: Project[] = [
     tags: ['C#', '.NET 10', 'ASP.NET Core', 'Blazor Server', 'SQL Server', 'Docker', 'WMI', 'xUnit'],
     status: 'active',
     featured: true,
+    system: {
+      kind: 'flow',
+      source: { pt: 'Postos de trabalho', en: 'Workstations' },
+      stages: [
+        { title: { pt: 'App desktop C#', en: 'C# desktop app' }, note: { pt: 'WMI/PnP, AnyDesk ID, periféricos', en: 'WMI/PnP, AnyDesk ID, peripherals' } },
+        { title: { pt: 'API REST', en: 'REST API' }, note: { pt: 'ASP.NET Core (.NET 10)', en: 'ASP.NET Core (.NET 10)' } },
+        { title: { pt: 'SQL Server 2022', en: 'SQL Server 2022' }, note: { pt: 'Persistência transacional', en: 'Transactional persistence' } },
+        { title: { pt: 'Dashboard', en: 'Dashboard' }, note: { pt: 'Blazor Server', en: 'Blazor Server' } },
+      ],
+    },
     links: {},
   },
   {
@@ -190,6 +247,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'JavaScript', 'Canvas', 'Parallax', 'Framer Motion', 'CSS'],
     status: 'active',
     stars: 0,
+    image: '/projects/natal-na-vice.webp',
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/landing-page-natal/',
       github: 'https://github.com/PedroSousa-dev13/Landing_Page_Natal',
@@ -206,6 +264,7 @@ export const projects: Project[] = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Design Editorial'],
     status: 'active',
     stars: 0,
+    image: '/projects/berserk.webp',
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/berserk-landing-page/',
       github: 'https://github.com/PedroSousa-dev13/berserk_landing_page',
@@ -222,6 +281,7 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'React', 'Tailwind CSS', 'Vitest', 'GitHub Pages'],
     status: 'active',
     stars: 0,
+    image: '/projects/metal-beasts.webp',
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/',
       github: 'https://github.com/PedroSousa-dev13/my_bands',
@@ -264,6 +324,7 @@ export const projects: Project[] = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
     status: 'active',
     stars: 0,
+    image: '/projects/sa-solucoes.webp',
     links: {
       demo: 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/',
       github: 'https://github.com/PedroSousa-dev13/projeto-sa-solucoes-informaticas',
@@ -600,23 +661,6 @@ export const education: Education[] = [
   },
 ]
 
-export const stack = [
-  'C#',
-  '.NET',
-  'ASP.NET Core',
-  'Blazor',
-  'WPF',
-  'Python',
-  'PostgreSQL',
-  'MySQL',
-  'InfluxDB',
-  'RabbitMQ',
-  'MQTT',
-  'Docker',
-  'Active Directory',
-  'xUnit',
-]
-
 export interface Offer {
   id: string
   audience: Loc
@@ -672,12 +716,20 @@ export const playlist = [
 /** Bandas únicas da playlist, na ordem de aparição. */
 export const metalBands = [...new Set(playlist.map((t) => t.band))]
 
-/** Secções da home, na ordem — usadas pela navegação em árvore. */
+/** Secções da home, na ordem. A numeração no ecrã sai daqui: não há números escritos à mão. */
 export const sections = [
-  { id: 'topo', label: { pt: 'Início', en: 'Home' } },
-  { id: 'projetos', label: { pt: 'Projetos', en: 'Projects' } },
-  { id: 'certs', label: { pt: 'Certificações', en: 'Certifications' } },
-  { id: 'logs', label: { pt: 'Dev Logs', en: 'Dev Logs' } },
+  { id: 'agora', label: { pt: 'Agora', en: 'Now' } },
+  { id: 'destaques', label: { pt: 'Destaques', en: 'Highlights' } },
+  { id: 'projetos', label: { pt: 'Índice', en: 'Index' } },
+  { id: 'stack', label: { pt: 'Stack', en: 'Stack' } },
   { id: 'trajetoria', label: { pt: 'Trajetória', en: 'Journey' } },
-  { id: 'oferta', label: { pt: 'Contacto', en: 'Contact' } },
+  { id: 'logs', label: { pt: 'Dev Logs', en: 'Dev Logs' } },
+  { id: 'oferta', label: { pt: 'Como eu posso ajudar', en: 'How I can help' } },
+  { id: 'contacto', label: { pt: 'Contacto', en: 'Contact' } },
 ] as const
+
+export type SectionId = (typeof sections)[number]['id']
+
+/** Número de duas casas da secção ('01', '02', …). */
+export const sectionNumber = (id: SectionId) =>
+  String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0')

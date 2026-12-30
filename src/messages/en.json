@@ -5,14 +5,18 @@
     "certifications": "Certifications",
     "devLogs": "Dev Logs",
     "journey": "Journey",
-    "contact": "Contact"
+    "contact": "Contact",
+    "playlist": "Playlist"
   },
   "header": {
     "cta": "Get in touch",
     "toggleTheme": "Toggle theme",
     "toggleLocale": "Switch language",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close"
   },
   "hero": {
     "kicker": "Portfolio",
@@ -21,7 +25,10 @@
     "localTime": "Local time",
     "focus": "Focus",
     "ctaProjects": "View projects",
-    "ctaContact": "Get in touch"
+    "ctaContact": "Get in touch",
+    "nowPlaying": "Now playing",
+    "paused": "Paused",
+    "status": "Status"
   },
   "sections": {
     "projects": "What I build",
@@ -92,7 +99,7 @@
     "title": "Let's talk?",
     "subtitle": "Open to conversations about projects, mentoring and AI in your team.",
     "sendMessage": "Send a message",
-    "messageSent": "Message sent!",
+    "messageSent": "Demo complete",
     "info": "Contact info",
     "location": "Location",
     "form": {
@@ -109,7 +116,11 @@
       "emailPlaceholder": "you@email.com",
       "subjectPlaceholder": "What is it about?",
       "messagePlaceholder": "Your message..."
-    }
+    },
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "write": "Write an email",
+    "demo": "This form is a demo and does not send the message. To reach me, use the email address."
   },
   "footer": {
     "heading": "Let's talk?",
@@ -123,5 +134,34 @@
     "marqueeStatusPlaying": "Bands carousel playing",
     "marqueeStatusPaused": "Bands carousel paused",
     "marqueeStatusReduced": "Autoplay disabled due to motion preferences"
+  },
+  "meta": {
+    "title": "Pedro Sousa, Backend Developer",
+    "description": "Portfolio of Pedro Sousa, Backend Developer in Portugal. Projects in C#/.NET, Rust and Python: telemetry, IoT, distributed systems and enterprise automation."
+  },
+  "now": {
+    "lead": "What I am working on",
+    "live": "In development",
+    "since": "Last entry",
+    "read": "Read the dev log",
+    "project": "See it in the index"
+  },
+  "features": {
+    "full": "Full description",
+    "private": "Enterprise project, no public code",
+    "stack": "Stack"
+  },
+  "index": {
+    "all": "All",
+    "filter": "Filter by technology",
+    "count": "{shown} of {total} projects",
+    "open": "Open {title}",
+    "page": "Projects page",
+    "clear": "Clear filter"
+  },
+  "spectrum": {
+    "lead": "Each block is a project that uses the technology. Pick one to filter the index.",
+    "projects": "{count, plural, one {# project} other {# projects}}",
+    "once": "Used in one project"
   }
 }

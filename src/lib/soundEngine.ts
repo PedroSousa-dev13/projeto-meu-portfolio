@@ -54,3 +54,33 @@ export function fileBands(): Bands | null {
     treble: clamp01(avg(24, 96) * 2.2),
   }
 }
+
+/** Estado do player partilhado com o resto da página (hero, cabeçalho). */
+export interface NowPlaying {
+  label: string
+  playing: boolean
+}
+
+let nowPlaying: NowPlaying = { label: '', playing: false }
+let toggleHandler: (() => void) | null = null
+const subscribers = new Set<() => void>()
+
+export const player = {
+  get: () => nowPlaying,
+  subscribe(callback: () => void) {
+    subscribers.add(callback)
+    return () => {
+      subscribers.delete(callback)
+    }
+  },
+  publish(next: NowPlaying) {
+    if (next.label === nowPlaying.label && next.playing === nowPlaying.playing) return
+    nowPlaying = next
+    subscribers.forEach((callback) => callback())
+  },
+  /** O dock regista aqui o seu play/pause; o hero usa-o sem conhecer o YouTube. */
+  onToggle(handler: () => void) {
+    toggleHandler = handler
+  },
+  toggle: () => toggleHandler?.(),
+}

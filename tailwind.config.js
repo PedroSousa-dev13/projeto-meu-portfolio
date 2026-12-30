@@ -8,15 +8,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Design tokens do tema "blueprint" (kc1t-inspired)
+        // Tokens do tema "Sinal" — valores em globals.css
         v2: {
           bg: 'var(--ds-v2-bg)',
           card: 'var(--ds-v2-card)',
           card2: 'var(--ds-v2-card2)',
           border: 'var(--ds-v2-border)',
           'border-hover': 'var(--ds-v2-border-hover)',
-          'nav-bg': 'var(--ds-v2-nav-bg)',
-          'pill-bg': 'var(--ds-v2-pill-bg)',
           'cta-bg': 'var(--ds-v2-cta-bg)',
           'cta-txt': 'var(--ds-v2-cta-txt)',
           muted: 'var(--ds-v2-muted)',
@@ -26,12 +24,15 @@ module.exports = {
           primary: 'var(--ds-content-primary)',
           secondary: 'var(--ds-content-secondary)',
         },
+        // Só para estados ao vivo e picos
+        peak: 'var(--ds-peak)',
+        'on-peak': 'var(--ds-on-peak)',
       },
       fontFamily: {
-        sans: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
-        mono: ['var(--font-dm-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-martian)', 'ui-monospace', 'monospace'],
       },
+      spacing: { gutter: 'var(--gutter)' },
     },
   },
   plugins: [],

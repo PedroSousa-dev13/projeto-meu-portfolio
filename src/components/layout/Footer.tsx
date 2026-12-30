@@ -1,74 +1,84 @@
 'use client'
 
+import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { profile, socials } from '@/lib/data'
-import { Corners } from '@/components/blueprint/Corners'
-import { MetalMarquee } from './MetalMarquee'
+import { ArrowUp, Check, Copy } from 'lucide-react'
+import { metalBands, pick, profile, socials } from '@/lib/data'
+import { LocalClock } from '@/components/blueprint/LocalClock'
+import { SignalText } from '@/components/signal/SignalText'
+import { BandCarousel } from './BandCarousel'
 
+/** Fecho do site: convite, email que se copia, bandas e barra de estado. */
 export function Footer() {
   const t = useTranslations()
   const locale = useLocale()
-  const year = new Date().getFullYear()
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2400)
+    } catch {
+      window.location.href = `mailto:${profile.email}`
+    }
+  }
 
   return (
-    <footer className="relative line-top px-6 pt-12 pb-0 sm:px-10">
-      <Corners />
-
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-v2-muted">
-        {t('sections.contact')}
-      </p>
-      <h2 className="font-serif text-3xl font-medium tracking-tight text-content-primary sm:text-4xl">
-        {t('footer.heading')}
-      </h2>
-
-      <div className="mt-6 flex flex-col gap-3">
-        <a href={`mailto:${profile.email}`} className="elo w-fit font-mono text-sm text-content-primary">
-          {profile.email}
-        </a>
-        <p className="flex items-center gap-2 text-sm text-content-secondary">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          {t('footer.openTo')}
-        </p>
-      </div>
-
-      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-        {socials.map((s) => (
-          <li key={s.name}>
-            <a
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.15em] text-v2-muted transition-colors hover:text-content-primary"
+    <footer>
+      <section id="contacto" className="overflow-clip px-gutter pb-16 pt-36 md:pt-56">
+        <h2>
+          <SignalText text={t('footer.heading')} className="contact-name" />
+        </h2>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
+          <div>
+            <button
+              type="button"
+              onClick={copy}
+              aria-label={`${t('contact.copy')}: ${profile.email}`}
+              className="display group flex max-w-full items-center gap-[0.4em] text-left text-[clamp(1.35rem,3.6vw,3.4rem)] transition-colors hover:text-peak"
             >
-              {s.name}
-              <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
-            </a>
-          </li>
-        ))}
-      </ul>
+              <span className="min-w-0 break-all">{profile.email}</span>
+              {copied ? <Check className="h-[0.6em] w-[0.6em] shrink-0" /> : <Copy className="h-[0.6em] w-[0.6em] shrink-0" />}
+            </button>
+            <p aria-live="polite" className="tele mt-2 min-h-5 text-v2-muted">
+              {copied ? t('contact.copied') : t('contact.copy')}
+            </p>
+          </div>
+          <div className="max-w-[36ch]">
+            <p className="leading-snug text-content-secondary">{t('footer.openTo')}</p>
+            <p className="mt-4 flex gap-6 font-semibold">
+              <a href={`mailto:${profile.email}`} className="elo">
+                {t('contact.write')}
+              </a>
+              {socials.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="elo">
+                  {s.name}
+                </a>
+              ))}
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-v2-border pt-6 pb-8">
-        <p className="font-mono text-[11px] text-v2-muted">
-          © {year} {profile.name}
-          <span className="mx-2 text-v2-muted2">·</span>v2
-          <span className="mx-2 hidden text-v2-muted2 sm:inline">·</span>
-          <span className="hidden sm:inline">
-            {t('footer.builtWith')} <span className="text-content-secondary">Next.js</span>
-          </span>
-        </p>
+      <BandCarousel bands={metalBands} className="border-t border-v2-border px-gutter pb-10 pt-3" />
+
+      <div className="tele flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-v2-border px-gutter py-2 text-v2-muted">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span>{pick(profile.base, locale)}</span>
+        <LocalClock locale={locale} />
+        <span>v3, {t('footer.builtWith').toLowerCase()} Next.js</span>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={t('footer.backTop')}
-          className="dither flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-v2-border text-content-secondary transition-colors hover:border-v2-border-hover hover:text-content-primary"
+          className="-mr-2 ml-auto flex h-11 items-center gap-2 px-2 text-content-primary transition-colors hover:text-peak"
         >
+          {t('footer.backTop')}
           <ArrowUp className="h-4 w-4" />
         </button>
       </div>
-
-      {/* Marquee rotacional das bandas de metal */}
-      <MetalMarquee />
     </footer>
   )
 }

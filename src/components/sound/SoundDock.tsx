@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useTranslations } from 'next-intl'
-import { ChevronDown, Music, Pause, Play, SkipBack, SkipForward, Upload, X } from 'lucide-react'
+import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { ChevronDown, ListMusic, Pause, Play, SkipBack, SkipForward, Upload, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { engine } from '@/lib/soundEngine'
+import { engine, player as sharedPlayer } from '@/lib/soundEngine'
+import { Meter } from './Meter'
 import { playlist } from '@/lib/data'
 
 type YTPlayer = {
@@ -53,6 +55,8 @@ function shuffled<T>(arr: T[]): T[] {
 
 export function SoundDock() {
   const t = useTranslations('soundDock')
+  const locale = useLocale()
+  const rootRef = useRef<HTMLDivElement>(null)
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YTPlayer | null>(null)
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -70,14 +74,26 @@ export function SoundDock() {
   const [error, setError] = useState(false)
   const [videoError, setVideoError] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [collapsed, setCollapsed] = useState(false)
+  const [open, setOpen] = useState(false)
   const [fileMode, setFileMode] = useState(false)
   const [trackIndex, setTrackIndex] = useState(0)
   const [label, setLabel] = useState(playlist[0].label)
   const [volume, setVolume] = useState(70)
   const [attempt, setAttempt] = useState(0)
 
-  useEffect(() => setMounted(true), [])
+  // A API do YouTube só entra depois de a página carregar, para não competir com o hero
+  useEffect(() => {
+    let timer = 0
+    const start = () => {
+      timer = window.setTimeout(() => setMounted(true), 1200)
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   // Inicializar trackIndex e label no cliente após mount
   useEffect(() => {
@@ -222,6 +238,27 @@ export function SoundDock() {
     }
   }
 
+  // Partilha a faixa e o play/pause com o hero
+  useEffect(() => sharedPlayer.publish({ label, playing }), [label, playing])
+  useEffect(() => sharedPlayer.onToggle(() => (ready || fileMode ? toggle() : setOpen(true))))
+
+  // Fecha com Escape ou com um clique fora
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const onDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+
   const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     const audio = audioRef.current
@@ -266,131 +303,71 @@ export function SoundDock() {
     if (audioRef.current) audioRef.current.volume = v / 100
   }
 
-  const dot = (
-    <span
-      aria-hidden
-      className={cn('h-1.5 w-1.5 rounded-full', playing ? 'animate-pulse bg-emerald-400' : 'bg-v2-muted2')}
-    />
-  )
+  const icon = 'flex h-11 w-11 shrink-0 items-center justify-center transition-colors hover:text-peak disabled:opacity-40 disabled:hover:text-current'
+  const message = error ? t('errorOffline') : videoError ? t('errorTrack') : !ready && !fileMode ? t('loading') : null
 
   return (
-    <>
+    <div ref={rootRef} className="relative flex min-w-0 items-center">
       <button
         type="button"
-        onClick={() => setCollapsed(false)}
-        aria-label={t('openPlayer')}
-        className={cn(
-          'dither fixed bottom-5 left-5 z-40 inline-flex h-10 items-center gap-2 rounded-full border border-v2-border bg-v2-card px-4 font-mono text-[10px] uppercase tracking-[0.15em] text-content-secondary transition-colors hover:text-content-primary',
-          !collapsed && 'hidden'
-        )}
+        onClick={toggle}
+        disabled={!ready && !fileMode}
+        aria-label={playing ? t('pause') : t('play')}
+        className={icon}
       >
-        <Music className="h-3.5 w-3.5" />
-        sound
-        {dot}
+        {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls="player"
+        aria-label={open ? t('collapse') : t('openPlayer')}
+        className="flex h-11 min-w-0 items-center gap-3 pr-2 transition-colors hover:text-peak"
+      >
+        <Meter className="h-4 w-7 shrink-0" />
+        <span className="tele hidden max-w-[34ch] truncate md:block">{label}</span>
+        <ChevronDown className={cn('hidden h-3.5 w-3.5 shrink-0 transition-transform md:block', open && 'rotate-180')} />
       </button>
 
+      {/* Player do YouTube mantido vivo, mas sem vídeo visível: só áudio. */}
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden>
+        <div ref={hostRef} />
+      </div>
+
       <div
-        aria-hidden={collapsed}
+        id="player"
         className={cn(
-          'fixed bottom-5 left-5 z-40 w-[272px] border border-v2-border bg-v2-card/95 backdrop-blur-md',
-          collapsed && 'invisible pointer-events-none'
+          'fixed inset-x-0 top-[var(--header)] bg-v2-card2 px-gutter py-5 text-content-primary transition-[clip-path,visibility] duration-300 md:absolute md:inset-x-auto md:left-0 md:top-full md:w-[23rem] md:p-5',
+          open ? 'visible [clip-path:inset(0)]' : 'invisible [clip-path:inset(0_0_100%_0)]'
         )}
       >
-        <div className="flex items-center justify-between px-3 py-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted">
-            {fileMode ? t('modeLocal') : t('modeYoutube')}
-            <span className="ml-2 tabular-nums text-v2-muted2">
-              {String(trackIndex + 1).padStart(2, '0')}/{String(playlist.length).padStart(2, '0')}
-            </span>
-          </p>
-          <div className="flex items-center gap-2.5">
-            {dot}
-            <button
-              type="button"
-              onClick={() => setCollapsed(true)}
-              aria-label={t('collapse')}
-              className="text-v2-muted transition-colors hover:text-content-primary"
-            >
-              <ChevronDown className="h-3.5 w-3.5" />
-            </button>
-          </div>
+        <div className="tele flex items-center justify-between text-v2-muted">
+          <span>{fileMode ? t('modeLocal') : t('modeYoutube')}</span>
+          <span>
+            {trackIndex + 1}/{playlist.length}
+          </span>
         </div>
-
-        {/* Player do YouTube mantido vivo, mas sem vídeo visível: só áudio. */}
-        <div
-          ref={hostRef}
-          className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0"
-          aria-hidden="true"
-        />
-
-        {(error || videoError || (!ready && !fileMode)) && (
-          <div className="flex items-center justify-between gap-2 border-y border-v2-border px-3 py-1.5">
-            <p className="truncate font-mono text-[9px] uppercase tracking-[0.15em] text-v2-muted2">
-              {error ? t('errorOffline') : videoError ? t('errorTrack') : t('loading')}
-            </p>
-            {error && (
-              <button
-                type="button"
-                onClick={retry}
-                className="shrink-0 font-mono text-[9px] uppercase tracking-[0.15em] text-content-secondary underline underline-offset-2"
-              >
-                {t('retry')}
-              </button>
-            )}
-          </div>
-        )}
-
-        <div className="flex items-center gap-2 px-3 py-2.5">
-          <button
-            type="button"
-            onClick={() => loadTrackByDelta(-1)}
-            disabled={fileMode || !ready}
-            aria-label={t('previous')}
-            className="shrink-0 text-v2-muted transition-colors hover:text-content-primary disabled:opacity-40"
-          >
-            <SkipBack className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={toggle}
-            disabled={!ready && !fileMode}
-            aria-label={playing ? t('pause') : t('play')}
-            className="dither flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-v2-border text-content-primary transition-colors hover:border-v2-border-hover disabled:opacity-40"
-          >
-            {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => loadTrackByDelta(1)}
-            disabled={fileMode || !ready}
-            aria-label={t('next')}
-            className="shrink-0 text-v2-muted transition-colors hover:text-content-primary disabled:opacity-40"
-          >
-            <SkipForward className="h-3.5 w-3.5" />
-          </button>
-          <label
-            className="cursor-pointer text-v2-muted transition-colors hover:text-content-primary"
-            title={t('loadLocal')}
-          >
-            <Upload className="h-3.5 w-3.5" />
-            <input type="file" accept="audio/*" className="hidden" onChange={onFile} />
-          </label>
-          {fileMode && (
-            <button
-              type="button"
-              onClick={eject}
-              aria-label={t('backToYoutube')}
-              className="text-v2-muted transition-colors hover:text-content-primary"
-            >
-              <X className="h-3.5 w-3.5" />
+        <p className="display mt-2 text-2xl">{label}</p>
+        <p className="tele mt-1 flex min-h-5 items-center gap-3 text-v2-muted" aria-live="polite">
+          {message}
+          {error && (
+            <button type="button" onClick={retry} className="elo text-content-primary">
+              {t('retry')}
             </button>
           )}
-        </div>
+        </p>
 
-        <div className="flex items-center gap-3 border-t border-v2-border px-3 py-2.5">
-          <p className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.12em] text-content-secondary">
-            {label}
-          </p>
+        <div className="-ml-3 mt-3 flex items-center">
+          <button type="button" onClick={() => loadTrackByDelta(-1)} disabled={fileMode || !ready} aria-label={t('previous')} className={icon}>
+            <SkipBack className="h-4 w-4" />
+          </button>
+          <button type="button" onClick={toggle} disabled={!ready && !fileMode} aria-label={playing ? t('pause') : t('play')} className={icon}>
+            {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+          </button>
+          <button type="button" onClick={() => loadTrackByDelta(1)} disabled={fileMode || !ready} aria-label={t('next')} className={icon}>
+            <SkipForward className="h-4 w-4" />
+          </button>
           <input
             type="range"
             min={0}
@@ -398,8 +375,26 @@ export function SoundDock() {
             value={volume}
             onChange={(e) => onVolume(Number(e.target.value))}
             aria-label={t('volume')}
-            className="dock-range w-20"
+            className="dock-range ml-3 w-full"
           />
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors focus-within:text-peak hover:text-peak">
+            <Upload className="h-4 w-4" />
+            {t('loadLocal')}
+            <input type="file" accept="audio/*" className="sr-only" onChange={onFile} />
+          </label>
+          {fileMode && (
+            <button type="button" onClick={eject} className="flex min-h-11 items-center gap-2 transition-colors hover:text-peak">
+              <X className="h-4 w-4" />
+              {t('backToYoutube')}
+            </button>
+          )}
+          <Link href={`/${locale}/playlist`} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2 transition-colors hover:text-peak">
+            <ListMusic className="h-4 w-4" />
+            Playlist
+          </Link>
         </div>
 
         <audio
@@ -423,6 +418,6 @@ export function SoundDock() {
           }}
         />
       </div>
-    </>
+    </div>
   )
 }

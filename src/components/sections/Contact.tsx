@@ -7,9 +7,9 @@ import { profile, socials, pick } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
 const inputCls =
-  'w-full rounded-none border border-v2-border bg-transparent px-4 py-2.5 text-sm text-content-primary outline-none transition-colors placeholder:text-v2-muted2 focus:border-content-primary disabled:cursor-not-allowed disabled:opacity-50'
+  'w-full border border-v2-muted2 bg-transparent px-4 py-2.5 text-sm text-content-primary outline-none transition-colors placeholder:text-v2-muted focus:border-content-primary disabled:cursor-not-allowed disabled:opacity-50'
 
-const labelCls = 'mb-1.5 block font-mono text-[10px] uppercase tracking-[0.15em] text-v2-muted'
+const labelCls = 'mb-1.5 block tele text-v2-muted'
 
 export function Contact() {
   const locale = useLocale()
@@ -36,8 +36,8 @@ export function Contact() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-5">
-      <aside className="h-fit border border-v2-border bg-v2-card p-6 lg:col-span-2">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted2">{t('info')}</p>
+      <aside className="h-fit bg-v2-card p-6 lg:col-span-2">
+        <p className="tele text-v2-muted2">{t('info')}</p>
         <ul className="mt-5 space-y-5">
           <li>
             <p className={labelCls}>Email</p>
@@ -58,7 +58,7 @@ export function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="elo font-mono text-xs uppercase tracking-[0.12em] text-content-secondary"
+                    className="elo tele text-content-secondary"
                   >
                     {s.name} ↗
                   </a>
@@ -69,27 +69,28 @@ export function Contact() {
         </ul>
       </aside>
 
-      <div className="border border-v2-border bg-v2-card p-6 lg:col-span-3">
+      <div className="bg-v2-card p-6 lg:col-span-3">
         {status === 'success' ? (
           <div className="flex flex-col items-start gap-4 py-6">
-            <CheckCircle className="h-8 w-8 text-emerald-400" />
-            <h3 className="font-serif text-2xl font-medium tracking-tight text-content-primary">
+            <CheckCircle className="h-8 w-8 text-content-primary" />
+            <h2 className="display text-2xl text-content-primary">
               {t('messageSent')}
-            </h3>
-            <p className="text-sm text-content-secondary">{t('form.success')}</p>
+            </h2>
+            <p className="text-sm text-content-secondary">{t('demo')}</p>
             <button
               type="button"
               onClick={() => setStatus('idle')}
-              className="mt-2 inline-flex h-9 items-center rounded-full border border-v2-border px-5 text-xs font-medium text-content-primary transition-colors hover:border-v2-border-hover"
+              className="mt-2 inline-flex h-9 items-center bg-v2-card2 px-5 text-xs font-medium text-content-primary transition-colors hover:border-v2-border-hover"
             >
               {t('form.another')}
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <h3 className="font-serif text-2xl font-medium tracking-tight text-content-primary">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <h2 className="display text-2xl text-content-primary">
               {t('sendMessage')}
-            </h3>
+            </h2>
+            <p className="max-w-[56ch] text-sm leading-snug text-content-secondary">{t('demo')}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className={labelCls}>
@@ -165,7 +166,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-v2-cta-bg text-sm font-medium text-v2-cta-txt transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 bg-v2-cta-bg text-sm font-medium text-v2-cta-txt transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === 'submitting' ? (
                 <>

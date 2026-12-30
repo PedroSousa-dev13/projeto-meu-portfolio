@@ -10,7 +10,7 @@
 
 Este é o meu portfolio. Comecei por usar outro site como base porque gostei da forma como estava organizado — da clareza da navegação, da divisão por secções e da maneira simples como a informação era apresentada. A partir daí fui adaptando tudo à minha maneira.
 
-Ao longo do caminho acrescentei também alguns pontos da minha personalidade: o gosto por metal, um visual de desenho técnico (tipo blueprint) em vez do típico portfolio de cartões, um player de música discreto e algumas decisões que não são muito comuns neste tipo de site. O resultado é um sítio que se parece comigo: direto, um pouco diferente e feito para durar.
+Ao longo do caminho acrescentei também alguns pontos da minha personalidade: o gosto por metal, um visual feito de sinal — traços, ondas e picos no vermelho — em vez do típico portfolio de cartões, um player de música discreto e algumas decisões que não são muito comuns neste tipo de site. O resultado é um sítio que se parece comigo: direto, um pouco diferente e feito para durar.
 
 Está em português e inglês. Podes mudar de idioma no topo da página.
 

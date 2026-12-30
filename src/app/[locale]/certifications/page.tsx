@@ -19,11 +19,9 @@ export default async function CertificationsPage({
   const t = await getTranslations({ locale, namespace: 'certifications' })
 
   return (
-    <PageShell>
-      <PageHeader path="certifications" title={t('title')} subtitle={t('subtitle')} />
-      <div className="px-6 py-10 sm:px-10">
-        <Certifications full embedded />
-      </div>
+    <PageShell inner>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <Certifications />
     </PageShell>
   )
 }
