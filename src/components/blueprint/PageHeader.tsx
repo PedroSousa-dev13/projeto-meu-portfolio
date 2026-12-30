@@ -1,27 +1,11 @@
-import { Corners } from './Corners'
-
-/** Cabeçalho das páginas internas: trilha mono + título serif + subtítulo. */
-export function PageHeader({
-  path,
-  title,
-  subtitle,
-}: {
-  path: string
-  title: string
-  subtitle?: string
-}) {
+/** Cabeçalho das páginas internas. */
+export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="relative line-bottom px-6 pt-12 pb-10 sm:px-10">
-      <Corners />
-      <p className="mb-4 font-mono text-[11px] text-v2-muted">~/{path}</p>
-      <h1 className="font-serif text-4xl font-medium tracking-tight text-content-primary sm:text-5xl">
-        {title}
-      </h1>
+    <header className="grid gap-6 pb-12 pt-16 md:grid-cols-12 md:items-end md:pb-20 md:pt-28">
+      <h1 className="monument text-[clamp(3.4rem,11vw,11rem)] [overflow-wrap:anywhere] md:col-span-12">{title}</h1>
       {subtitle && (
-        <p className="mt-4 max-w-prose text-sm leading-relaxed text-content-secondary">
-          {subtitle}
-        </p>
+        <p className="max-w-[52ch] text-lg leading-snug text-content-secondary md:col-span-7 md:col-start-6">{subtitle}</p>
       )}
-    </div>
+    </header>
   )
 }

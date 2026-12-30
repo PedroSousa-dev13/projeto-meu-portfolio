@@ -8,7 +8,7 @@ export function generateStaticParams() {
 import { getTranslations } from 'next-intl/server'
 import { PageShell } from '@/components/blueprint/PageShell'
 import { PageHeader } from '@/components/blueprint/PageHeader'
-import { Projects } from '@/components/sections/Projects'
+import { ProjectExplorer } from '@/components/sections/ProjectExplorer'
 
 export default async function ProjectsPage({
   params,
@@ -19,11 +19,9 @@ export default async function ProjectsPage({
   const t = await getTranslations({ locale, namespace: 'projects' })
 
   return (
-    <PageShell>
-      <PageHeader path="projects" title={t('title')} subtitle={t('subtitle')} />
-      <div className="px-6 py-10 sm:px-10">
-        <Projects full embedded />
-      </div>
+    <PageShell inner>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <ProjectExplorer page />
     </PageShell>
   )
 }

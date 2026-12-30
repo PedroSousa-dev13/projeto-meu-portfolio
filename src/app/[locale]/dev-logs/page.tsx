@@ -19,11 +19,9 @@ export default async function DevLogsPage({
   const t = await getTranslations({ locale, namespace: 'devLogs' })
 
   return (
-    <PageShell>
-      <PageHeader path="dev-logs" title={t('title')} subtitle={t('subtitle')} />
-      <div className="px-6 py-10 sm:px-10">
-        <DevLogs full embedded />
-      </div>
+    <PageShell inner>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <DevLogs full />
     </PageShell>
   )
 }

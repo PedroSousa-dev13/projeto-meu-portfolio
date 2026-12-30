@@ -5,14 +5,18 @@
     "certifications": "Certificações",
     "devLogs": "Dev Logs",
     "journey": "Trajetória",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "playlist": "Playlist"
   },
   "header": {
     "cta": "Contactar",
     "toggleTheme": "Alternar tema",
     "toggleLocale": "Alternar idioma",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "skip": "Saltar para o conteúdo",
+    "menu": "Menu",
+    "close": "Fechar"
   },
   "hero": {
     "kicker": "Portfólio",
@@ -21,7 +25,10 @@
     "localTime": "Hora local",
     "focus": "Foco",
     "ctaProjects": "Ver projetos",
-    "ctaContact": "Contactar"
+    "ctaContact": "Contactar",
+    "nowPlaying": "A tocar",
+    "paused": "Em pausa",
+    "status": "Estado"
   },
   "sections": {
     "projects": "O que eu construo",
@@ -92,7 +99,7 @@
     "title": "Vamos conversar?",
     "subtitle": "Aberto a conversas sobre projetos, mentoria e IA na equipa.",
     "sendMessage": "Enviar mensagem",
-    "messageSent": "Mensagem enviada!",
+    "messageSent": "Demonstração concluída",
     "info": "Informações de contacto",
     "location": "Localização",
     "form": {
@@ -101,7 +108,7 @@
       "subject": "Assunto",
       "message": "Mensagem",
       "submit": "Enviar",
-      "sending": "Enviando...",
+      "sending": "A enviar…",
       "success": "Entrarei em contacto em breve.",
       "another": "Enviar outra mensagem",
       "error": "Erro ao enviar. Tente novamente.",
@@ -109,7 +116,11 @@
       "emailPlaceholder": "seu@email.com",
       "subjectPlaceholder": "Assunto da mensagem",
       "messagePlaceholder": "A sua mensagem..."
-    }
+    },
+    "copy": "Copiar email",
+    "copied": "Email copiado",
+    "write": "Escrever email",
+    "demo": "Este formulário é uma demonstração e não envia a mensagem. Para falares comigo, usa o email."
   },
   "footer": {
     "heading": "Vamos conversar?",
@@ -123,5 +134,34 @@
     "marqueeStatusPlaying": "Carrossel de bandas em reprodução",
     "marqueeStatusPaused": "Carrossel de bandas pausado",
     "marqueeStatusReduced": "Reprodução automática desativada devido às preferências de movimento"
+  },
+  "meta": {
+    "title": "Pedro Sousa, Backend Developer",
+    "description": "Portfólio de Pedro Sousa, Backend Developer em Portugal. Projetos em C#/.NET, Rust e Python: telemetria, IoT, sistemas distribuídos e automação empresarial."
+  },
+  "now": {
+    "lead": "No que estou a trabalhar",
+    "live": "Em desenvolvimento",
+    "since": "Último registo",
+    "read": "Ler o dev log",
+    "project": "Ver no índice"
+  },
+  "features": {
+    "full": "Descrição completa",
+    "private": "Projeto empresarial, sem código público",
+    "stack": "Stack"
+  },
+  "index": {
+    "all": "Todos",
+    "filter": "Filtrar por tecnologia",
+    "count": "{shown} de {total} projetos",
+    "open": "Abrir {title}",
+    "page": "Página de projetos",
+    "clear": "Limpar filtro"
+  },
+  "spectrum": {
+    "lead": "Cada bloco é um projeto que usa a tecnologia. Escolhe uma para filtrar o índice.",
+    "projects": "{count, plural, one {# projeto} other {# projetos}}",
+    "once": "Usadas num projeto"
   }
 }

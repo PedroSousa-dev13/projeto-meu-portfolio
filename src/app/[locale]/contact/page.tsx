@@ -19,11 +19,9 @@ export default async function ContactPage({
   const t = await getTranslations({ locale, namespace: 'contact' })
 
   return (
-    <PageShell>
-      <PageHeader path="contact" title={t('title')} subtitle={t('subtitle')} />
-      <div className="px-6 py-10 sm:px-10">
-        <Contact />
-      </div>
+    <PageShell inner>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <Contact />
     </PageShell>
   )
 }

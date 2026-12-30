@@ -1,7 +1,4 @@
-import { cn } from '@/lib/utils'
-
-/** Imagens são <img> simples, por isso o basePath tem de ser aplicado à mão. */
-const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${path}`
+import { asset, cn } from '@/lib/utils'
 
 /**
  * Mapeamento de banda → ficheiros de logo.
@@ -46,7 +43,7 @@ export const bandLogoFiles: Record<string, { dark: string; light: string } | nul
 export function BandName({ band, className }: { band: string; className?: string }) {
   return (
     <span
-      className={cn('font-serif font-bold uppercase tracking-wider text-content-secondary', className)}
+      className={cn('display uppercase text-content-secondary', className)}
       title={band}
     >
       {band}

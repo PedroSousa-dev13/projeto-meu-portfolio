@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react'
 import { profile } from '@/lib/data'
 
-/** Relógio local (America/Sao_Paulo). "--:--" até hidratar, evita mismatch. */
+/** Relógio local (fuso do perfil). "--:--" até hidratar, evita mismatch. */
 export function LocalClock({ locale }: { locale: string }) {
   const [time, setTime] = useState<string | null>(null)
 
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'pt-BR', {
+    const fmt = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'pt-PT', {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,

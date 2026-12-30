@@ -21,12 +21,12 @@ export default async function PlaylistPage({
   const t = await getTranslations({ locale })
 
   return (
-    <PageShell>
-      <div className="px-6 py-10 sm:px-10">
+    <PageShell inner>
+      <div className="pt-10 md:pt-16">
         {/* Back link */}
         <Link
           href={`/${locale}`}
-          className="mb-8 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-v2-muted transition-colors hover:text-content-primary"
+          className="mb-8 inline-flex items-center gap-1.5 tele text-v2-muted transition-colors hover:text-content-primary"
         >
           <ArrowLeft className="h-3 w-3" />
           {t('nav.home')}
@@ -38,7 +38,7 @@ export default async function PlaylistPage({
             <Skull className="h-6 w-6 text-content-secondary" />
             <Pill>Heavy Metal</Pill>
           </div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-content-primary sm:text-4xl">
+          <h1 className="monument max-w-[14em] text-[clamp(2.6rem,7.4vw,7.6rem)] [overflow-wrap:anywhere]">
             Playlist
           </h1>
           <p className="mt-3 max-w-prose text-base leading-relaxed text-content-secondary">
@@ -48,7 +48,7 @@ export default async function PlaylistPage({
 
         {/* Faixas */}
         <section>
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-v2-muted2">
+          <p className="mb-4 tele text-v2-muted2">
             {t('playlist.tracks')}
             <span className="ml-2 text-v2-muted">{playlist.length}</span>
           </p>
@@ -58,7 +58,7 @@ export default async function PlaylistPage({
                 key={i}
                 className="group flex items-center gap-4 border-t border-v2-border py-4 transition-colors hover:bg-v2-card/50"
               >
-                <span className="w-6 shrink-0 font-mono text-[11px] tabular-nums text-v2-muted2">
+                <span className="w-6 shrink-0 tele tabular-nums text-v2-muted2">
                   {String(i + 1).padStart(2, '0')}
                 </span>
 
@@ -73,7 +73,7 @@ export default async function PlaylistPage({
                     <p className="truncate text-sm font-medium text-content-primary transition-colors group-hover:text-content-primary">
                       {track.label}
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-v2-muted">
+                    <p className="tele text-v2-muted">
                       {track.band}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default async function PlaylistPage({
             href="https://music.youtube.com/playlist?list=PLP12XqNUM1xTLEZ6jwKvMehEFoObXyAKv"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-v2-border px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-content-secondary transition-colors hover:border-v2-border-hover hover:text-content-primary"
+            className="inline-flex items-center gap-2 bg-v2-card2 px-5 py-2.5 tele text-content-secondary transition-colors hover:text-content-primary"
           >
             <Music className="h-3.5 w-3.5" />
             {t('playlist.listenYoutubeMusic')}

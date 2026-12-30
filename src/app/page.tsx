@@ -7,12 +7,12 @@ import { defaultLocale } from '@/i18n'
  */
 export default function HomePage() {
   return (
-    <html lang={defaultLocale === 'pt' ? 'pt-BR' : 'en'}>
+    <html lang={defaultLocale === 'pt' ? 'pt-PT' : 'en'}>
       <head>
         <meta httpEquiv="refresh" content={`0; url=./${defaultLocale}/`} />
-        <title>Meu Portfolio</title>
+        <title>Pedro Sousa, Backend Developer</title>
       </head>
-      <body style={{ margin: 0, background: '#0a0a0a', color: '#f0ece8', fontFamily: 'system-ui, sans-serif' }}>
+      <body style={{ margin: 0, background: '#0b0a0a', color: '#f0ece8', fontFamily: 'system-ui, sans-serif' }}>
         <main style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center' }}>
           <a href={`./${defaultLocale}/`} style={{ color: 'inherit' }}>
             Entrar no portfolio →

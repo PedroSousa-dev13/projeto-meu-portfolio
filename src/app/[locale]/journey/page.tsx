@@ -19,11 +19,9 @@ export default async function JourneyPage({
   const t = await getTranslations({ locale, namespace: 'journey' })
 
   return (
-    <PageShell>
-      <PageHeader path="journey" title={t('title')} subtitle={t('subtitle')} />
-      <div className="px-6 py-10 sm:px-10">
-        <Journey embedded />
-      </div>
+    <PageShell inner>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
+      <Journey />
     </PageShell>
   )
 }
