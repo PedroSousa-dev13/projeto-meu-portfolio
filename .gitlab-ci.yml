@@ -1,5 +1,4 @@
-image: node:20
-
+# Runner local Windows (executor shell / Git Bash)
 stages:
   - build
   - deploy
