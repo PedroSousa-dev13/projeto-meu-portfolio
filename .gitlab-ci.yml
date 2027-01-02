@@ -24,6 +24,7 @@ pages:
   dependencies:
     - build
   script:
+    - rm -rf public
     - mv out public
   artifacts:
     paths:
