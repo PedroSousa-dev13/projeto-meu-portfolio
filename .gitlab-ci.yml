@@ -1,19 +1,15 @@
-# Runner local Windows (executor shell)
+# Shared Linux runner (SaaS)
 stages:
   - build
   - deploy
 
-cache:
-  key:
-    files:
-      - package-lock.json
-  paths:
-    - .npm/
-
 build:
   stage: build
+  image: node:20-alpine
+  tags:
+    - saas-linux-small-amd64
   script:
-    - npm ci --cache .npm --prefer-offline --no-audit --no-fund
+    - npm ci --no-audit --no-fund
     - npm run build
   variables:
     NEXT_PUBLIC_BASE_PATH: "/pessoal/projeto-meu-portfolio"
@@ -28,8 +24,7 @@ pages:
   dependencies:
     - build
   script:
-    - New-Item -ItemType Directory -Force -Path public | Out-Null
-    - Copy-Item -Path out\* -Destination public -Recurse -Force
+    - mv out public
   artifacts:
     paths:
       - public
